@@ -1,0 +1,33 @@
+# MAPK genes used for the shutdown score.
+# Columns: gene, group
+# Blank lines and lines starting with # are ignored.
+# A listed gene predicted down adds 1. The same gene in the first 30
+# upregulated genes subtracts 1. A higher score is pathway shutdown.
+gene,group
+DUSP6,MAPK
+DUSP4,MAPK
+DUSP1,MAPK
+DUSP5,MAPK
+SPRY2,MAPK
+SPRY4,MAPK
+SPRED1,MAPK
+SPRED2,MAPK
+ETV4,MAPK
+ETV5,MAPK
+ETV1,MAPK
+FOSL1,MAPK
+FOS,MAPK
+JUN,MAPK
+EGR1,MAPK
+PHLDA1,MAPK
+ERRFI1,MAPK
+IER3,MAPK
+MAFF,MAPK
+KLF6,MAPK
+MAP2K1,MAPK
+MAP2K2,MAPK
+MAPK1,MAPK
+MAPK3,MAPK
+BRAF,MAPK
+MYC,MAPK
+CCND1,MAPK

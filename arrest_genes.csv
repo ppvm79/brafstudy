@@ -1,0 +1,29 @@
+# Genes for the arrest score. Blank lines and lines starting with # are ignored.
+# effect=on: predicted up supports cell-cycle arrest.
+# effect=off: predicted up supports continued division.
+# A gene counts once. On genes in the first 30 ups add 1, and the same genes
+# predicted down subtract 1. Off genes do the opposite.
+# CCND1 stays in the MAPK list, so it is not counted again here.
+gene,effect
+CDKN1A,on
+CDKN1B,on
+CDKN2A,on
+CDKN2B,on
+GADD45A,on
+GADD45B,on
+BTG2,on
+MKI67,off
+PCNA,off
+TOP2A,off
+CDK1,off
+CDK2,off
+CDK4,off
+CCNA2,off
+CCNB1,off
+CCNE1,off
+E2F1,off
+AURKA,off
+PLK1,off
+MCM2,off
+BUB1,off
+FOXM1,off

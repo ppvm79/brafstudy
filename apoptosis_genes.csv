@@ -1,0 +1,26 @@
+# Genes for the apoptosis score. Blank lines and lines starting with # are ignored.
+# effect=on: predicted up supports a cell-death program.
+# effect=off: predicted up supports cell survival.
+# A gene counts once. On genes in the first 30 ups add 1, and the same genes
+# predicted down subtract 1. Off genes do the opposite.
+# This is a gene-expression count, not a measurement of cells dying.
+gene,effect
+BBC3,on
+PMAIP1,on
+BAX,on
+BAK1,on
+BCL2L11,on
+BID,on
+FAS,on
+TNFRSF10B,on
+CASP3,on
+CASP8,on
+CASP9,on
+APAF1,on
+TP53,on
+BCL2,off
+BCL2L1,off
+MCL1,off
+BIRC5,off
+XIAP,off
+BIRC2,off

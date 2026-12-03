@@ -1,0 +1,22 @@
+# Genes for the differentiation score. Blank lines and lines starting with # are ignored.
+# effect=on: predicted up supports a differentiated melanoma cell.
+# effect=off: predicted up supports an invasive, less differentiated state.
+# A gene counts once. On genes in the first 30 ups add 1, and the same genes
+# predicted down subtract 1. Off genes do the opposite.
+# Pigment antigens already used by the immune score are left out of this list.
+gene,effect
+MITF,on
+TRPM1,on
+MLPH,on
+RAB27A,on
+OCA2,on
+SLC45A2,on
+SOX10,on
+GPR143,on
+NGFR,off
+AXL,off
+SOX9,off
+ZEB1,off
+VIM,off
+SNAI1,off
+SNAI2,off

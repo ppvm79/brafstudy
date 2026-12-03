@@ -1,0 +1,15 @@
+# Compounds that can turn BRAF–MEK–ERK on in A549, the Tahoe control line
+# used by brafscreen.py (KRAS-mutant, BRAF wild-type).
+# Doses are typical cell-culture ERK-activation concentrations.
+# Vemurafenib, dabrafenib, and encorafenib are already in drugs.csv and
+# belong with the paradoxical BRAF inhibitors below.
+# Blank lines and lines starting with # are ignored.
+name,smiles,concentration_uM
+# PKC agonists. They activate RAF upstream of MEK.
+PMA,CCCCCCCCCCCCCC(=O)O[C@@H]1[C@H]([C@]2([C@@H](C=C(C[C@]3([C@H]2C=C(C3=O)C)O)CO)[C@H]4[C@@]1(C4(C)C)OC(=O)C)O)C,0.1
+Prostratin,C[C@@H]1C[C@@]2([C@@H](C2(C)C)[C@H]3[C@]1([C@@H]4C=C(C(=O)[C@]4(CC(=C3)CO)O)C)O)OC(=O)C,1.0
+Ingenol mebutate,C/C=C(/C)\C(=O)O[C@H]1C(=C[C@@]23[C@@]1([C@@H](C(=C[C@H](C2=O)[C@H]4[C@H](C4(C)C)C[C@H]3C)CO)O)O)C,0.1
+# ATP-competitive BRAF inhibitors. In BRAF-wild-type, RAS-mutant cells they
+# transactivate RAF dimers and increase ERK signaling.
+PLX4720,CCCS(=O)(=O)NC1=C(C(=C(C=C1)F)C(=O)C2=CNC3=C2C=C(C=N3)Cl)F,1.0
+GDC-0879,C1C/C(=N\O)/C2=C1C=C(C=C2)C3=CN(N=C3C4=CC=NC=C4)CCO,1.0

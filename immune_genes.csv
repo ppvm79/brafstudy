@@ -1,0 +1,42 @@
+# Genes for the immune score. Blank lines and lines starting with # are ignored.
+# effect=expose: predicted up means the tumor cell is easier for T cells to see.
+# effect=hide: predicted up means the cell is harder for the immune system to attack.
+# A gene counts once. Expose genes in the first 30 ups add 1, and the same genes
+# predicted down subtract 1. Hide genes do the opposite.
+# HLA-E is left out: it can inhibit NK cells, so its direction is ambiguous.
+gene,effect
+HLA-A,expose
+HLA-B,expose
+HLA-C,expose
+B2M,expose
+TAP1,expose
+TAP2,expose
+TAPBP,expose
+NLRC5,expose
+PSMB8,expose
+PSMB9,expose
+PSMB10,expose
+CD74,expose
+CALR,expose
+MLANA,expose
+PMEL,expose
+TYR,expose
+TYRP1,expose
+DCT,expose
+CXCL9,expose
+CXCL10,expose
+CXCL11,expose
+CCL5,expose
+CD80,expose
+CD86,expose
+CD274,hide
+PDCD1LG2,hide
+HLA-G,hide
+VEGFA,hide
+TGFB1,hide
+IDO1,hide
+IL6,hide
+CXCL8,hide
+IL10,hide
+LGALS9,hide
+CD47,hide

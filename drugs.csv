@@ -1,0 +1,94 @@
+# Blank lines and lines starting with # are ignored.
+# Ivermectin doses are the ones used in Tahoe-100M.
+name,smiles,concentration_uM
+# Ivermectin,CCC(C)C1C(CCC2(O1)CC3CC(O2)CC=C(C(C(C=CC=C4COC5C4(C(C=C(C5O)C)C(=O)O3)O)C)OC6CC(C(C(O6)C)OC7CC(C(C(O7)C)O)OC)OC)C)C,0.05
+# Ivermectin,CCC(C)C1C(CCC2(O1)CC3CC(O2)CC=C(C(C(C=CC=C4COC5C4(C(C=C(C5O)C)C(=O)O3)O)C)OC6CC(C(C(O6)C)OC7CC(C(C(O7)C)O)OC)OC)C)C,0.5
+# Ivermectin,CCC(C)C1C(CCC2(O1)CC3CC(O2)CC=C(C(C(C=CC=C4COC5C4(C(C=C(C5O)C)C(=O)O3)O)C)OC6CC(C(C(O6)C)OC7CC(C(C(O7)C)O)OC)OC)C)C,5.0
+# Fenbendazole (PubChem CID 3334). Same doses as ivermectin; Tahoe did not test it.
+#Fenbendazole,COC(=O)NC1=NC2=C(N1)C=C(C=C2)SC3=CC=CC=C3,0.05
+#Fenbendazole,COC(=O)NC1=NC2=C(N1)C=C(C=C2)SC3=CC=CC=C3,0.5
+#Fenbendazole,COC(=O)NC1=NC2=C(N1)C=C(C=C2)SC3=CC=CC=C3,5.0
+# FOLFOX: folinic acid (leucovorin), 5-fluorouracil, and oxaliplatin.
+# 5-Fluorouracil and oxaliplatin SMILES and doses are from Tahoe-100M.
+# Leucovorin was not in Tahoe; SMILES is PubChem CID 135403648, same doses.
+# Folinic acid,C1C(N(C2=C(N1)N=C(NC2=O)N)C=O)CNC3=CC=C(C=C3)C(=O)N[C@@H](CCC(=O)O)C(=O)O,0.05
+# Folinic acid,C1C(N(C2=C(N1)N=C(NC2=O)N)C=O)CNC3=CC=C(C=C3)C(=O)N[C@@H](CCC(=O)O)C(=O)O,0.5
+# Folinic acid,C1C(N(C2=C(N1)N=C(NC2=O)N)C=O)CNC3=CC=C(C=C3)C(=O)N[C@@H](CCC(=O)O)C(=O)O,5.0
+# 5-Fluorouracil,C1=C(C(=O)NC(=O)N1)F,0.05
+# 5-Fluorouracil,C1=C(C(=O)NC(=O)N1)F,0.5
+# 5-Fluorouracil,C1=C(C(=O)NC(=O)N1)F,5.0
+# Oxaliplatin,C1CCC(C(C1)[NH-])[NH-].C(=O)(C(=O)O)O.[Pt+2],0.05
+# Oxaliplatin,C1CCC(C(C1)[NH-])[NH-].C(=O)(C(=O)O)O.[Pt+2],0.5
+# Oxaliplatin,C1CCC(C(C1)[NH-])[NH-].C(=O)(C(=O)O)O.[Pt+2],5.0
+# Irinotecan is the FOLFIRI drug that is not in FOLFOX. SMILES and doses are from Tahoe-100M.
+# Irinotecan,CCC1=C2CN3C(=CC4=C(C3=O)COC(=O)C4(CC)O)C2=NC5=C1C=C(C=C5)OC(=O)N6CCC(CC6)N7CCCCC7,0.05
+# Irinotecan,CCC1=C2CN3C(=CC4=C(C3=O)COC(=O)C4(CC)O)C2=NC5=C1C=C(C=C5)OC(=O)N6CCC(CC6)N7CCCCC7,0.5
+# Irinotecan,CCC1=C2CN3C(=CC4=C(C3=O)COC(=O)C4(CC)O)C2=NC5=C1C=C(C=C5)OC(=O)N6CCC(CC6)N7CCCCC7,5.0
+# Vemurafenib,CC1=CC(=C(C=C1)C(=O)NC2=C(C=C(C=C2)F)F)C3=NC=C(N3)C4=CC=CC=C4,1.0
+# Dabrafenib,CC(C)(C)C1=NC(=C(S1)C2=NC(=NC=C2)N)C3=C(C(=CC=C3)NS(=O)(=O)C4=C(C=CC(=C4)F)F)F,0.1
+# Encorafenib,CC1=C(C=C(C=C1)C(=O)NC2=CC=C(C=C2)C3=CN(N=C3)C4CC4)C(=O)N,0.5
+# Encorafenib,CC1=C(C=C(C=C1)C(=O)NC2=CC=C(C=C2)C3=CN(N=C3)C4CC4)C(=O)N,2.0
+# Trametinib,CC1=C(SC2=C1C(=O)N(C(=O)N2C3=CC(=C(C=C3)NC(=O)C)F)C4=CC=CC=C4)C,0.1
+# DMSO,CS(=O)C,10.0
+# PKC agonists. They activate RAF upstream of MEK.
+# PMA,CCCCCCCCCCCCCC(=O)O[C@@H]1[C@H]([C@]2([C@@H](C=C(C[C@]3([C@H]2C=C(C3=O)C)O)CO)[C@H]4[C@@]1(C4(C)C)OC(=O)C)O)C,0.1
+# Prostratin,C[C@@H]1C[C@@]2([C@@H](C2(C)C)[C@H]3[C@]1([C@@H]4C=C(C(=O)[C@]4(CC(=C3)CO)O)C)O)OC(=O)C,1.0
+# Ingenol mebutate,C/C=C(/C)\C(=O)O[C@H]1C(=C[C@@]23[C@@]1([C@@H](C(=C[C@H](C2=O)[C@H]4[C@H](C4(C)C)C[C@H]3C)CO)O)O)C,0.1
+# ATP-competitive BRAF inhibitors. In BRAF-wild-type, RAS-mutant cells they
+# transactivate RAF dimers and increase ERK signaling.
+# PLX4720,CCCS(=O)(=O)NC1=C(C(=C(C=C1)F)C(=O)C2=CNC3=C2C=C(C=N3)Cl)F,1.0
+# GDC-0879,C1C/C(=N\O)/C2=C1C=C(C=C2)C3=CN(N=C3C4=CC=NC=C4)CCO,1.0
+# Next screen. Each drug is tested at 0.05, 0.5, and 5.0 uM, the Tahoe-100M dose set.
+# Meloxicam, methylthiouracil, abiraterone acetate, phenylephrine hydrochloride,
+# and aprepitant use Tahoe canonical SMILES. The other ten were not in Tahoe;
+# their SMILES are from PubChem. Pelretin is PubChem CID 6435504.
+Mephenesin,CC1=CC=CC=C1OCC(CO)O,0.05
+Mephenesin,CC1=CC=CC=C1OCC(CO)O,0.5
+Mephenesin,CC1=CC=CC=C1OCC(CO)O,5.0
+Zaprinast,CCCOC1=CC=CC=C1C2=NC3=NNN=C3C(=O)N2,0.05
+Zaprinast,CCCOC1=CC=CC=C1C2=NC3=NNN=C3C(=O)N2,0.5
+Zaprinast,CCCOC1=CC=CC=C1C2=NC3=NNN=C3C(=O)N2,5.0
+Simvastatin,CCC(C)(C)C(=O)O[C@H]1C[C@H](C=C2[C@H]1[C@H]([C@H](C=C2)C)CC[C@@H]3C[C@H](CC(=O)O3)O)C,0.05
+Simvastatin,CCC(C)(C)C(=O)O[C@H]1C[C@H](C=C2[C@H]1[C@H]([C@H](C=C2)C)CC[C@@H]3C[C@H](CC(=O)O3)O)C,0.5
+Simvastatin,CCC(C)(C)C(=O)O[C@H]1C[C@H](C=C2[C@H]1[C@H]([C@H](C=C2)C)CC[C@@H]3C[C@H](CC(=O)O3)O)C,5.0
+Parecoxib Sodium,CCC(=O)[N-]S(=O)(=O)C1=CC=C(C=C1)C2=C(ON=C2C3=CC=CC=C3)C.[Na+],0.05
+Parecoxib Sodium,CCC(=O)[N-]S(=O)(=O)C1=CC=C(C=C1)C2=C(ON=C2C3=CC=CC=C3)C.[Na+],0.5
+Parecoxib Sodium,CCC(=O)[N-]S(=O)(=O)C1=CC=C(C=C1)C2=C(ON=C2C3=CC=CC=C3)C.[Na+],5.0
+Ibacitabine,C1[C@@H]([C@H](O[C@H]1N2C=C(C(=NC2=O)N)I)CO)O,0.05
+Ibacitabine,C1[C@@H]([C@H](O[C@H]1N2C=C(C(=NC2=O)N)I)CO)O,0.5
+Ibacitabine,C1[C@@H]([C@H](O[C@H]1N2C=C(C(=NC2=O)N)I)CO)O,5.0
+Meloxicam,CC1=CN=C(S1)NC(=O)C2=C(C3=CC=CC=C3S(=O)(=O)N2C)O,0.05
+Meloxicam,CC1=CN=C(S1)NC(=O)C2=C(C3=CC=CC=C3S(=O)(=O)N2C)O,0.5
+Meloxicam,CC1=CN=C(S1)NC(=O)C2=C(C3=CC=CC=C3S(=O)(=O)N2C)O,5.0
+Monobenzone,C1=CC=C(C=C1)COC2=CC=C(C=C2)O,0.05
+Monobenzone,C1=CC=C(C=C1)COC2=CC=C(C=C2)O,0.5
+Monobenzone,C1=CC=C(C=C1)COC2=CC=C(C=C2)O,5.0
+Sulforaphane,CS(=O)CCCCN=C=S,0.05
+Sulforaphane,CS(=O)CCCCN=C=S,0.5
+Sulforaphane,CS(=O)CCCCN=C=S,5.0
+Abiraterone Acetate,CC(=O)OC1CCC2(C3CCC4(C(C3CC=C2C1)CC=C4C5=CN=CC=C5)C)C,0.05
+Abiraterone Acetate,CC(=O)OC1CCC2(C3CCC4(C(C3CC=C2C1)CC=C4C5=CN=CC=C5)C)C,0.5
+Abiraterone Acetate,CC(=O)OC1CCC2(C3CCC4(C(C3CC=C2C1)CC=C4C5=CN=CC=C5)C)C,5.0
+Phenylephrine Hydrochloride,CNCC(C1=CC(=CC=C1)O)O.Cl,0.05
+Phenylephrine Hydrochloride,CNCC(C1=CC(=CC=C1)O)O.Cl,0.5
+Phenylephrine Hydrochloride,CNCC(C1=CC(=CC=C1)O)O.Cl,5.0
+Methylthiouracil,CC1=CC(=O)NC(=S)N1,0.05
+Methylthiouracil,CC1=CC(=O)NC(=S)N1,0.5
+Methylthiouracil,CC1=CC(=O)NC(=S)N1,5.0
+Aprepitant,CC(C1=CC(=CC(=C1)C(F)(F)F)C(F)(F)F)OC2C(N(CCO2)CC3=NNC(=O)N3)C4=CC=C(C=C4)F,0.05
+Aprepitant,CC(C1=CC(=CC(=C1)C(F)(F)F)C(F)(F)F)OC2C(N(CCO2)CC3=NNC(=O)N3)C4=CC=C(C=C4)F,0.5
+Aprepitant,CC(C1=CC(=CC(=C1)C(F)(F)F)C(F)(F)F)OC2C(N(CCO2)CC3=NNC(=O)N3)C4=CC=C(C=C4)F,5.0
+Pelretin,CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C2=CC=C(C=C2)C(=O)O)/C,0.05
+Pelretin,CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C2=CC=C(C=C2)C(=O)O)/C,0.5
+Pelretin,CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C2=CC=C(C=C2)C(=O)O)/C,5.0
+Ticagrelor,CCCSC1=NC(=C2C(=N1)N(N=N2)[C@@H]3C[C@@H]([C@H]([C@H]3O)O)OCCO)N[C@@H]4C[C@H]4C5=CC(=C(C=C5)F)F,0.05
+Ticagrelor,CCCSC1=NC(=C2C(=N1)N(N=N2)[C@@H]3C[C@@H]([C@H]([C@H]3O)O)OCCO)N[C@@H]4C[C@H]4C5=CC(=C(C=C5)F)F,0.5
+Ticagrelor,CCCSC1=NC(=C2C(=N1)N(N=N2)[C@@H]3C[C@@H]([C@H]([C@H]3O)O)OCCO)N[C@@H]4C[C@H]4C5=CC(=C(C=C5)F)F,5.0
+Misoprostol,CCCCC(C)(C/C=C/[C@H]1[C@@H](CC(=O)[C@@H]1CCCCCCC(=O)OC)O)O,0.05
+Misoprostol,CCCCC(C)(C/C=C/[C@H]1[C@@H](CC(=O)[C@@H]1CCCCCCC(=O)OC)O)O,0.5
+Misoprostol,CCCCC(C)(C/C=C/[C@H]1[C@@H](CC(=O)[C@@H]1CCCCCCC(=O)OC)O)O,5.0
+# Encorafenib, correct structure. The commented rows above used a different SMILES.
+# This one is Tahoe canonical SMILES, PubChem CID 50922675. Doses are the Tahoe set.
+Encorafenib,CC(C)N1C=C(C(=N1)C2=C(C(=CC(=C2)Cl)NS(=O)(=O)C)F)C3=NC(=NC=C3)NCC(C)NC(=O)OC,0.05
+Encorafenib,CC(C)N1C=C(C(=N1)C2=C(C(=CC(=C2)Cl)NS(=O)(=O)C)F)C3=NC(=NC=C3)NCC(C)NC(=O)OC,0.5
+Encorafenib,CC(C)N1C=C(C(=N1)C2=C(C(=CC(=C2)Cl)NS(=O)(=O)C)F)C3=NC(=NC=C3)NCC(C)NC(=O)OC,5.0

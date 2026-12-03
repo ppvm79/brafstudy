@@ -1,0 +1,268 @@
+Drugs whose predicted effect matches BRAF or MEK inhibitor treatment
+CellGemma screen of C32 cells (BRAF V600E)
+Generated from results.csv on 2026-12-02
+
+What was asked
+Which tested drugs change MAPK genes in the direction that BRAF-inhibitor
+treatment, or the MEK inhibitor given with it, is expected to produce.
+
+How a drug was called
+Every count below is from the C32 (BRAF V600E) tests.
+Up means a MAPK gene from genes.csv is among the first 30 upregulated
+genes, which is the screen score. Down means a MAPK gene is predicted
+lower anywhere in that response. A drug is called only when the down
+genes are clearly more common than in DMSO, the vehicle, and MAPK genes
+are rarely predicted up. Raising these genes is the growth pattern, not
+the treatment pattern.
+These are model predictions of gene expression, not measurements of
+cell death and not a treatment recommendation.
+
+DMSO vehicle, for comparison (15 tests)
+  Up:   MAFF 4/15, MAP2K1 3/15, KLF6 1/15
+  Down: EGR1 5/15, IER3 3/15, PHLDA1 2/15, SPRY4 1/15
+
+==============================================================================
+Called: predicted MAPK shutdown on C32
+==============================================================================
+
+Trametinib  (MEK inhibitor, the drug given with a BRAF inhibitor)
+  15 tests. No MAPK gene was predicted up.
+  Down: PHLDA1 10/15, DUSP6 6/15, SPRY2 3/15, SPRY4 3/15, EGR1 6/15
+  DUSP6, SPRY2, and SPRY4 did not fall in DMSO. This is the clearest
+  match to blocking the pathway.
+
+Vemurafenib  (BRAF inhibitor)
+  15 tests. The only up call was CCND1 in 1 test.
+  Down: DUSP5 10/15, KLF6 9/15, IER3 5/15
+  DUSP5 did not fall in DMSO. The pattern is shutdown, concentrated
+  on DUSP5 and KLF6 rather than the full DUSP6-SPRY-ETV set.
+
+Dabrafenib  (BRAF inhibitor)
+  15 tests. Up calls were uncommon (IER3 2/15, and three genes once).
+  Down: PHLDA1 12/15, against 2/15 in DMSO.
+  DUSP6 fell in only 2/15, so the signal is mostly PHLDA1.
+
+Encorafenib and PLX4720 are also BRAF inhibitors. In this screen their
+predictions were mixed or close to DMSO, so they are not called here.
+
+==============================================================================
+Not called
+==============================================================================
+
+Same direction as shutdown, but not the trametinib pattern
+  Prostratin: no score-window ups. Down IER3 12/19, SPRY2 11/19, KLF6 9/19.
+    SPRY2 did not fall in DMSO. It is a PKC activator, not a BRAF or MEK drug,
+    and DUSP6 did not fall.
+  Fenbendazole: ups were rare. Down KLF6 11/30, PHLDA1 10/30, SPRY2 9/30.
+    Above DMSO for those three genes, without the DUSP6-ETV shutdown.
+  Ivermectin: MAFF up in 7/45, which is below the DMSO rate. Down PHLDA1
+    18/45 and ETV1 13/45. DUSP6 fell in only 6/45.
+
+Opposite direction: MAPK output up
+  Ingenol mebutate: KLF6 up in 9/19, against 1/15 in DMSO. Down calls were
+    single tests. That is the growth pattern a BRAF inhibitor is meant to
+    reverse, not a sign this drug treats the cell.
+
+Mixed, or not different from DMSO
+  PMA: KLF6 up in 7/19 and DUSP6, ETV1, and SPRY4 down in 8 or 9 of 19.
+    Both directions are strong, so it is not called.
+  Encorafenib: ERRFI1 up in 6/30, while DUSP5 and SPRY2 were down in 8 and
+    7 of 30. Mixed.
+  PLX4720: SPRY4 down in 5/19, with several different genes up. Weak.
+  GDC-0879: PHLDA1 down in 4/18 and MAFF up in 2/18. Close to DMSO.
+
+==============================================================================
+Tests for the called drugs
+==============================================================================
+
+Each line is one C32 test. Up is the MAPK score set. Down is every MAPK
+gene predicted lower in that response.
+
+------------------------------------------------------------------------------
+Trametinib
+------------------------------------------------------------------------------
+cell 1  0.1 uM  up 0  down 6  run 2026-12-01T17:44:37
+  Up:   none
+  Down: IER3, EGR1, PHLDA1, CCND1, DUSP5, FOS
+
+cell 2  0.1 uM  up 0  down 4  run 2026-12-01T17:44:37
+  Up:   none
+  Down: EGR1, IER3, PHLDA1, DUSP6
+
+cell 3  0.1 uM  up 0  down 4  run 2026-12-01T17:44:37
+  Up:   none
+  Down: DUSP6, ETV1, SPRED2, ERRFI1
+
+cell 4  0.1 uM  up 0  down 4  run 2026-12-01T17:44:37
+  Up:   none
+  Down: EGR1, DUSP6, PHLDA1, SPRY4
+
+cell 1  0.1 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: EGR1, ETV5, SPRY2
+
+cell 4  0.1 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: EGR1, PHLDA1, ETV4
+
+cell 7  0.1 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: SPRY4, PHLDA1, SPRY2
+
+cell 0  0.1 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1, DUSP6
+
+cell 2  0.1 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: EGR1, PHLDA1
+
+cell 5  0.1 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1, SPRY2
+
+cell 6  0.1 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1, DUSP6
+
+cell 0  0.1 uM  up 0  down 1  run 2026-12-01T17:44:37
+  Up:   none
+  Down: DUSP6
+
+cell 3  0.1 uM  up 0  down 1  run 2026-12-01T17:55:03
+  Up:   none
+  Down: SPRY4
+
+cell 9  0.1 uM  up 0  down 1  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1
+
+cell 8  0.1 uM  up 0  down 0  run 2026-12-01T17:55:03
+  Up:   none
+  Down: none
+
+------------------------------------------------------------------------------
+Vemurafenib
+------------------------------------------------------------------------------
+cell 2  1.0 uM  up 0  down 3  run 2026-12-01T17:44:37
+  Up:   none
+  Down: KLF6, DUSP5, IER3
+
+cell 4  1.0 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: IER3, DUSP5, KLF6
+
+cell 6  1.0 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: KLF6, DUSP5, IER3
+
+cell 7  1.0 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: KLF6, DUSP5, IER3
+
+cell 9  1.0 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: IER3, DUSP5, KLF6
+
+cell 1  1.0 uM  up 0  down 2  run 2026-12-01T17:44:37
+  Up:   none
+  Down: DUSP5, KLF6
+
+cell 1  1.0 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: DUSP5, KLF6
+
+cell 4  1.0 uM  up 0  down 2  run 2026-12-01T17:44:37
+  Up:   none
+  Down: KLF6, DUSP5
+
+cell 2  1.0 uM  up 0  down 1  run 2026-12-01T17:55:03
+  Up:   none
+  Down: DUSP5
+
+cell 3  1.0 uM  up 0  down 1  run 2026-12-01T17:55:03
+  Up:   none
+  Down: DUSP5
+
+cell 5  1.0 uM  up 1  down 1  run 2026-12-01T17:55:03
+  Up:   CCND1
+  Down: KLF6
+
+cell 0  1.0 uM  up 0  down 0  run 2026-12-01T17:44:37
+  Up:   none
+  Down: none
+
+cell 0  1.0 uM  up 0  down 0  run 2026-12-01T17:55:03
+  Up:   none
+  Down: none
+
+cell 3  1.0 uM  up 0  down 0  run 2026-12-01T17:44:37
+  Up:   none
+  Down: none
+
+cell 8  1.0 uM  up 0  down 0  run 2026-12-01T17:55:03
+  Up:   none
+  Down: none
+
+------------------------------------------------------------------------------
+Dabrafenib
+------------------------------------------------------------------------------
+cell 6  0.1 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1, IER3, SPRY2
+
+cell 9  0.1 uM  up 0  down 3  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1, JUN, SPRY2
+
+cell 3  0.1 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1, DUSP6
+
+cell 4  0.1 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1, IER3
+
+cell 8  0.1 uM  up 0  down 2  run 2026-12-01T17:55:03
+  Up:   none
+  Down: SPRY4, PHLDA1
+
+cell 3  0.1 uM  up 1  down 2  run 2026-12-01T17:44:37
+  Up:   KLF6
+  Down: DUSP6, PHLDA1
+
+cell 1  0.1 uM  up 0  down 1  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1
+
+cell 4  0.1 uM  up 0  down 1  run 2026-12-01T17:44:37
+  Up:   none
+  Down: PHLDA1
+
+cell 7  0.1 uM  up 0  down 1  run 2026-12-01T17:55:03
+  Up:   none
+  Down: PHLDA1
+
+cell 2  0.1 uM  up 1  down 1  run 2026-12-01T17:44:37
+  Up:   MAFF
+  Down: PHLDA1
+
+cell 2  0.1 uM  up 1  down 1  run 2026-12-01T17:55:03
+  Up:   IER3
+  Down: PHLDA1
+
+cell 5  0.1 uM  up 2  down 1  run 2026-12-01T17:55:03
+  Up:   CCND1, IER3
+  Down: PHLDA1
+
+cell 0  0.1 uM  up 0  down 0  run 2026-12-01T17:44:37
+  Up:   none
+  Down: none
+
+cell 0  0.1 uM  up 0  down 0  run 2026-12-01T17:55:03
+  Up:   none
+  Down: none
+
+cell 1  0.1 uM  up 0  down 0  run 2026-12-01T17:44:37
+  Up:   none
+  Down: none
