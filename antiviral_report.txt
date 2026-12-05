@@ -1,0 +1,192 @@
+Antiviral screen on C32 cells (BRAF V600E)
+CellGemma run 2026-12-03T09:11:26
+Generated from the 5100 scored rows in results.csv
+
+What was scored
+170 small-molecule antivirals, each at 0.05, 0.5, and 5.0 uM, on 10 C32
+cells. That is 30 tests per drug and 5100 rows. Every row has a MAPK
+score, an immune score, an arrest score, an apoptosis score, and a
+differentiation score. A higher score is the direction defined in the
+gene lists: MAPK growth genes down, the cell easier for T cells to see,
+arrest rather than division, a death program rather than survival, and
+a more differentiated melanoma cell. These are counts of genes the
+model predicted, not measurements of cell death, immune killing, or
+antiviral activity, and not a treatment recommendation.
+
+How the top 3% was taken
+A drug is one name, summarized by the mean of its 30 tests. Three
+percent of 170 drugs is 5.1, so the cutoff is the 6th highest mean.
+Drugs tied with that cutoff are kept. The rows are in antiviral_top3.csv.
+
+This run has no DMSO row. Means from earlier C32 runs are listed below
+only as a scale. They are not a matched control for this launch.
+
+  Earlier DMSO        MAPK 0.40, immune -0.10, arrest 0.10, apoptosis -0.20, differentiation 0.15
+  Earlier vemurafenib MAPK 1.55
+  Earlier dabrafenib  MAPK 1.25
+  Earlier encorafenib MAPK 0.93
+  Earlier trametinib  MAPK 2.45, immune -0.45, arrest 0.15, apoptosis -0.10, differentiation 0.30
+
+Across the 170 antivirals the median drug mean was MAPK 0.87,
+immune -0.37, arrest 0.07, apoptosis -0.10, and differentiation 0.03.
+The typical antiviral in this run already sits above the earlier DMSO
+MAPK mean. Immune, arrest, and apoptosis do not.
+
+==============================================================================
+MAPK
+==============================================================================
+
+This is the only category with a top group in the range of the earlier
+BRAF and MEK inhibitors. The 6th drug is Dapivirine at 2.20. Six drugs
+are kept. The step from 6th to 7th is small: Adefovir dipivoxil is at
+2.13 and was positive in all 30 tests, so the cutoff is not a gap.
+
+  Fialuridine        mean 2.83   23/30 positive   doses 0.05: -0.10, 0.5: 5.50, 5.0: 3.10
+  Lumicitabine       mean 2.43   25/30 positive   doses 0.05:  0.30, 0.5: 3.40, 5.0: 3.60
+  Idoxuridine        mean 2.40   24/30 positive   doses 0.05:  0.10, 0.5: 3.70, 5.0: 3.40
+  Enisamium iodide   mean 2.37   26/30 positive   doses 0.05:  1.80, 0.5: 3.50, 5.0: 1.80
+  Remdesivir         mean 2.37   29/30 positive   doses 0.05:  2.50, 0.5: 1.80, 5.0: 2.80
+  Dapivirine         mean 2.20   26/30 positive   doses 0.05:  1.90, 0.5: 1.60, 5.0: 3.10
+
+Fialuridine, lumicitabine, and idoxuridine are nucleoside analogs.
+Their mean is carried by 0.5 and 5.0 uM. At 0.05 uM they sit near or
+below the earlier DMSO mean. Remdesivir, dapivirine, and enisamium
+iodide are high at all three doses. Remdesivir was positive in 29 of
+30 tests.
+
+In the whole run, the MAPK genes predicted down most often were
+PHLDA1 (1615/5100), EGR1 (1551/5100), IER3 (633/5100), SPRY4 (618/5100),
+and DUSP6 (582/5100). PHLDA1 and EGR1 falling is common in this screen,
+so those two genes do not mark a drug by themselves. DUSP6 and SPRY4
+are less common, about 11% and 12% of all tests.
+
+  Fialuridine   DUSP6 down 15/30, SPRY4 13/30, EGR1 16/30, PHLDA1 12/30
+  Lumicitabine  PHLDA1 down 21/30, EGR1 16/30, DUSP6 only 5/30
+  Idoxuridine   EGR1 down 18/30, PHLDA1 12/30, SPRY4 11/30, DUSP6 10/30
+  Remdesivir    EGR1 down 17/30, PHLDA1 14/30, DUSP6 14/30, SPRY4 7/30
+  Enisamium iodide  EGR1 down 20/30, SPRY4 13/30, PHLDA1 10/30, DUSP6 only 4/30
+  Dapivirine    EGR1 down 16/30, DUSP6 16/30, PHLDA1 15/30, SPRY4 8/30
+
+Dapivirine and remdesivir are the two that raise DUSP6 shutdown well
+above the run rate and do it at the low dose as well as the high dose.
+Lumicitabine and enisamium iodide are mostly PHLDA1 and EGR1, which
+the rest of the antiviral list does too. Fialuridine and idoxuridine
+do raise DUSP6 and SPRY4, but only once the dose leaves 0.05 uM.
+
+Fialuridine was stopped in people because of severe liver toxicity.
+A high score here is a gene-count prediction on a cell line.
+
+==============================================================================
+Immune
+==============================================================================
+
+The list is flat and mostly negative. The median drug mean is -0.37.
+The best mean is 0.43, less than one gene per test, and only 14 of 30
+Ledipasvir tests are positive. Nine drugs meet the cutoff because four
+drugs tie at 0.13.
+
+  Ledipasvir         0.43   14/30 positive
+  Voxilaprevir       0.30   10/30
+  Glecaprevir        0.23   10/30
+  Lonafarnib         0.23    9/30
+  Pibrentasvir       0.20    7/30
+  Alamifovir         0.13    8/30
+  Enisamium iodide   0.13    8/30
+  Fialuridine        0.13    7/30
+  Idoxuridine        0.13    5/30
+
+Four of the nine are hepatitis C protease or NS5A inhibitors
+(ledipasvir, voxilaprevir, glecaprevir, pibrentasvir). The means are
+too small, and too many individual tests are zero or negative, to call
+an immune effect.
+
+==============================================================================
+Arrest
+==============================================================================
+
+The whole category sits on zero. The median drug mean is 0.07 and the
+best is 0.33. Seven drugs tie into the top 3%. The most positive drug,
+telaprevir, is positive in 11 of 30 tests.
+
+  Telaprevir     0.33   11/30
+  Nafamostat     0.30    9/30
+  Valacyclovir   0.27    8/30
+  Amenamevir     0.23    7/30
+  Ledipasvir     0.23    7/30
+  Loviride       0.23    7/30
+  Peramivir      0.23    7/30
+
+Earlier trametinib and DMSO were 0.15 and 0.10 on this score. Nothing
+in the top 3% is clearly past that.
+
+==============================================================================
+Apoptosis
+==============================================================================
+
+The median drug mean is -0.10. Pocapavir is the one separation: mean
+0.50 and 16/30 tests positive, then Deleobuvir at 0.27 with 8/30
+positive. The rest of the cutoff is a tie at 0.17 to 0.20.
+
+  Pocapavir       0.50   16/30   doses 0.05: 0.70, 0.5: 0.80, 5.0: 0.00
+  Deleobuvir      0.27    8/30
+  Elsulfavirine   0.20    8/30
+  Vesatolimod     0.20    6/30
+  Brivudine       0.17    8/30
+  Capravirine     0.17    5/30
+  Imiquimod       0.17    7/30
+  Uprifosbuvir    0.17    6/30
+
+Pocapavir's mean falls to 0.00 at 5.0 uM, so the signal is the two
+lower doses. It is still about half a gene per test. Earlier
+encorafenib, from another run, had an apoptosis mean of 0.40. This is
+not a death-program call.
+
+==============================================================================
+Differentiation
+==============================================================================
+
+The median drug mean is 0.03. The top of the list is a little higher
+than the earlier trametinib mean of 0.30, and about half of the tests
+for the leaders are positive. Seven drugs are kept.
+
+  Selgantolimod   0.60   16/30   doses 0.05: 0.70, 0.5: 0.60, 5.0: 0.50
+  PF-74           0.57   17/30   doses 0.05: 0.80, 0.5: 0.10, 5.0: 0.80
+  Cridanimod      0.53   13/30   doses 0.05: 0.60, 0.5: 0.00, 5.0: 1.00
+  Filibuvir       0.53   18/30   doses 0.05: 0.80, 0.5: 0.00, 5.0: 0.80
+  Deleobuvir      0.50   15/30   doses 0.05: 0.50, 0.5: 0.10, 5.0: 0.90
+  Calanolide A    0.40   12/30
+  Vesatolimod     0.40   12/30
+
+Selgantolimod is the only one of these that stays up at all three
+doses. It is a TLR8 agonist, so the name in the prompt may be doing
+part of the work. The others dip to about zero at 0.5 uM and recover
+at 5.0 uM, which is not a clean dose curve. Vesatolimod, another
+toll-like receptor agonist, is in this list and also just inside the
+apoptosis cutoff.
+
+==============================================================================
+What is worth carrying forward
+==============================================================================
+
+Carry the MAPK comparison forward for remdesivir and dapivirine. Both
+are high at 0.05 uM as well as at 0.5 and 5.0 uM, and both predict
+DUSP6 down much more often than the rest of this run. Fialuridine and
+idoxuridine do the same gene pattern only at the two higher doses.
+Lumicitabine and enisamium iodide look high on the mean and ordinary
+on DUSP6.
+
+Do not carry immune, arrest, or apoptosis forward as findings. Their
+top 3% is the top of a list whose median is zero or negative, and a
+mean below 1 means the model is not repeatedly calling the genes those
+scores are made of.
+
+Differentiation has a short list with selgantolimod at the top. Treat
+it as a candidate to recheck with the drug name hidden, because the
+score is still about one gene every two tests.
+
+The same drug rarely leads more than one category. The repeats are
+enisamium iodide, fialuridine, and idoxuridine on MAPK and immune,
+ledipasvir on immune and arrest, deleobuvir on apoptosis and
+differentiation, and vesatolimod on apoptosis and differentiation.
+The immune and arrest repeats are in categories that are too weak to
+add anything.

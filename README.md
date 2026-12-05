@@ -1,6 +1,6 @@
 # BRAF study
 
-Screens small-molecule drugs on C32 melanoma cells with [CellGemma](https://huggingface.co/google/cellgemma-e4b) and scores the predicted gene response.
+Screens small-molecule drugs on C32 melanoma cells with [CellGemma](https://huggingface.co/google/cellgemma-e4b) and scores the predicted gene response. The inference guide is in the [CellGemma docs](https://gemma.ai/models/cellgemma/inference/).
 
 C32 (`CVCL_1097`) carries BRAF p.V600E. The local controls are in `controls_c32.json`: 10 cells, scaled so the expression sums to the Tahoe library value. The screen runs every uncommented row in `drugs.csv` on all 10 cells and appends one row per cell to `results.csv`.
 
@@ -31,7 +31,7 @@ name,smiles,concentration_uM
 
 Blank lines and lines starting with `#` are ignored, so a tested drug can stay in the file with a `#` in front of it. `concentration_uM` must be a number. The doses used for these screens are `0.05`, `0.5`, and `5.0`.
 
-The model needs a small-molecule SMILES. Antibodies and peptides cannot be screened. The earlier drug list is in `drugs_bacckup.csv`.
+The model needs a small-molecule SMILES. Antibodies and peptides cannot be screened. The active list is a name-blind check of the MAPK calls, cobimetinib analogs, and HDAC inhibitors. The MAPK list it replaced is in `drugs_mapk.csv`. The antiviral list is in `drugs_antiviral.csv`. The HIV list is in `drugs_backup.csv`. The list before that is in `drugs_bacckup.csv`.
 
 ## Scores
 

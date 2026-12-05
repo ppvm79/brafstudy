@@ -1,0 +1,238 @@
+MAPK-pathway screen on C32 cells (BRAF V600E)
+CellGemma run 2026-12-04T09:22:25
+Generated from the 1200 scored rows in results.csv
+
+What was scored
+40 small molecules from the MAPK pathway and from routes a BRAF V600E
+cell uses to get around a BRAF inhibitor. Each drug was tested at 0.05,
+0.5, and 5.0 uM on 10 C32 cells, 30 tests per drug. The classes are MEK
+(7), ERK (6), other RAF inhibitors (9), SHP2 and SOS1 (5), PI3K, AKT,
+and mTOR (10), and CDK4/6 (3). Vemurafenib, dabrafenib, encorafenib,
+trametinib, PLX4720, and GDC-0879 were already in earlier runs and were
+not repeated.
+
+Every row has a MAPK score, an immune score, an arrest score, an
+apoptosis score, and a differentiation score. A higher score is the
+direction in the gene lists: MAPK growth genes down, the cell easier
+for T cells to see, arrest rather than division, a death program rather
+than survival, and a more differentiated melanoma cell. These are
+counts of genes the model predicted. They are not measurements of cell
+death or of tumor shrinkage, and they are not a treatment recommendation.
+
+How the top 3% was taken
+A drug is one name, summarized by the mean of its 30 tests. Three
+percent of 40 drugs is 1.2, so the cutoff is the 2nd highest mean.
+Drugs tied with that cutoff are kept. The rows are in
+mapk_pathway_top3.csv. With only 40 drugs that cutoff is two names in
+most categories, so the text below also says where the rest of each
+class sits.
+
+This run has no DMSO row. The chemotherapy drugs were screened earlier,
+each alone, at the same three doses on the same 10 cells. FOLFOX and
+FOLFIRI were not put in one well as mixtures. FOLFOX here means
+5-fluorouracil, folinic acid, and oxaliplatin from run
+2026-12-02T15:23:23. FOLFIRI means those first two plus irinotecan from
+run 2026-12-02T15:35:56. An earlier 15-row FOLFOX fragment, on two cells
+only, is not included. BRAF and MEK means from the December 1 runs are
+a scale, not a matched control for this launch.
+
+  Earlier DMSO        MAPK 0.40, immune -0.10, arrest 0.10, apoptosis -0.20, differentiation 0.15
+  Earlier vemurafenib MAPK 1.55
+  Earlier dabrafenib  MAPK 1.25
+  Earlier encorafenib MAPK 0.93
+  Earlier trametinib  MAPK 2.45, immune -0.45, arrest 0.15, apoptosis -0.10, differentiation 0.30
+
+  5-Fluorouracil      MAPK 0.53, immune -0.57, arrest 0.03, apoptosis -0.13, differentiation 0.23
+  Folinic acid        MAPK -0.27, immune -0.40, arrest 0.03, apoptosis 0.10, differentiation 0.33
+  Oxaliplatin         MAPK 0.57, immune -0.47, arrest 0.10, apoptosis -0.13, differentiation -0.03
+  Irinotecan          MAPK 0.97, immune -0.40, arrest 0.20, apoptosis -0.17, differentiation -0.33
+
+Across these 40 drugs the median drug mean was MAPK 0.83, immune -0.33,
+arrest 0.07, apoptosis -0.07, and differentiation 0.03. The median MAPK
+mean is already above earlier DMSO and close to earlier encorafenib.
+Immune, arrest, and apoptosis are not.
+
+By class, the mean of the drug means on MAPK was SHP2/SOS1 1.29, MEK
+1.22, RAF 1.00, ERK 0.92, CDK4/6 0.62, and PI3K/AKT/mTOR 0.53. The MEK
+class mean is pulled up by cobimetinib. Binimetinib, an approved MEK
+inhibitor, is at -0.03.
+
+==============================================================================
+MAPK
+==============================================================================
+
+This is the score the list was built for. The 2nd drug is BI-3406 at
+3.27, so two drugs are kept. ASTX029 at 2.20 is next and is not inside
+the cutoff. Cobimetinib is above earlier trametinib. BI-3406 is above
+it on the mean and does not have trametinib's dose shape.
+
+  Cobimetinib   mean 3.80   27/30 positive   doses 0.05: 1.40, 0.5: 4.70, 5.0: 5.30
+  BI-3406       mean 3.27   23/30 positive   doses 0.05: 4.20, 0.5: 0.50, 5.0: 5.10
+
+Cobimetinib rises with dose. At 0.05 uM it is already near earlier
+vemurafenib (1.55). At 0.5 and 5.0 uM it is about twice earlier
+trametinib. BI-3406 is high at 0.05 and 5.0 uM and near the earlier
+DMSO mean at 0.5 uM, so the average is not a dose curve.
+
+In this run the MAPK genes predicted down most often were EGR1
+(377/1200), PHLDA1 (347/1200), SPRY4 (160/1200), IER3 (149/1200), and
+DUSP6 (141/1200). EGR1 and PHLDA1 falling is common, about 30% of
+tests. DUSP6 and SPRY4 are less common, about 12% and 13%.
+
+  Cobimetinib  EGR1 down 27/30, DUSP6 19/30, SPRY4 14/30, SPRED1 10/30, PHLDA1 10/30
+  BI-3406      IER3 down 18/30, PHLDA1 17/30, DUSP5 14/30, SPRY4 11/30, SPRY2 11/30
+               DUSP6 is not among its frequent calls. EGR1 is down in only 8/30.
+
+Cobimetinib is the trametinib pattern: DUSP6 and SPRY4 down, and no
+MAPK gene from that set predicted up. BI-3406 is a high score built
+from other genes, with a hole at the middle dose.
+
+ASTX029, the next ERK inhibitor, is the closest drug outside the
+cutoff. Mean 2.20, doses 1.20, 1.60, and 3.80, positive in 25 of 30
+tests. DUSP6 is down in 13/30, SPRY4 in 12/30, EGR1 in 14/30, and
+PHLDA1 in 16/30. That is the same gene direction as cobimetinib, at a
+lower mean, and it does rise with dose.
+
+The other MEK inhibitors do not follow cobimetinib. Tunlametinib is
+1.70 and is carried by 5.0 uM (doses -0.20, 1.50, 3.80), with DUSP6
+down in only 7/30. Mirdametinib is 1.20. Avutometinib is 1.03.
+Pimasertib is 0.57. Selumetinib is 0.27 and binimetinib is -0.03.
+Binimetinib predicts MAFF up in 8/30 and JUN up in 5/30, which is the
+growth direction, not shutdown. A MEK inhibitor label is not enough
+for this model to call the pathway down.
+
+Among the other RAF inhibitors, KIN-2787 is the highest at 1.87, near
+earlier vemurafenib, and SPRY2 is down in 19/30. Belvarafenib is 1.50,
+regorafenib and naporafenib are 1.40, and sorafenib is 1.27. Tovorafenib
+is 0.33, lifirafenib is 0.30, and PLX8394 is 0.00. Several of the
+higher RAF means are the 5.0 uM dose. Belvarafenib is 1.90, 0.10, and
+2.50 across the three doses.
+
+Capivasertib and ipatasertib are the bottom of the list, at -0.60 and
+-0.63. Both predict MAPK genes up. Capivasertib has MAFF, KLF6, and
+DUSP5 up in 12/30 each. Ipatasertib has KLF6 up in 18/30 and MAFF up
+in 11/30. That is the opposite of the shutdown score. The other
+PI3K/AKT/mTOR drugs are mixed: sapanisertib is 1.53, alpelisib is 1.13
+and positive in 24/30, and the rapamycin analogs are at or below the
+median. CDK4/6 inhibitors sit with the chemo drugs, not with cobimetinib.
+Ribociclib is 0.97, abemaciclib 0.47, palbociclib 0.43.
+
+==============================================================================
+Comparison with FOLFOX and FOLFIRI
+==============================================================================
+
+On MAPK, the chemotherapy drugs are below cobimetinib, below BI-3406,
+and below earlier trametinib and vemurafenib.
+
+  Cobimetinib      3.80
+  BI-3406          3.27
+  Earlier trametinib 2.45
+  Earlier vemurafenib 1.55
+  Irinotecan       0.97    the strongest single drug in FOLFIRI
+  Earlier encorafenib 0.93
+  Oxaliplatin      0.57    the strongest single drug in FOLFOX
+  5-Fluorouracil   0.53
+  Earlier DMSO     0.40
+  Folinic acid    -0.27
+
+Irinotecan is positive in 19 of 30 tests and is flat across doses
+(0.50, 1.30, 1.10). Its downs are PHLDA1 15/30, EGR1 11/30, and SPRY4
+8/30, and it predicts MAFF up in 14/30. DUSP6 is not a frequent down
+call. So irinotecan matches the common EGR1/PHLDA1 background more
+than it matches cobimetinib.
+
+5-Fluorouracil (0.53) and oxaliplatin (0.57) are close to each other
+and close to the median of this 40-drug list. Both predict EGR1 and
+PHLDA1 down, and both predict MAFF up (11/30 and 8/30). Folinic acid
+is below earlier DMSO. It predicts MAFF up in 13/30 and DUSP6 up in
+7/30, and IER3 is down in 9/30 and up in 7/30. Adding folinic acid to
+the regimen, in this screen, does not add MAPK shutdown.
+
+Taken one drug at a time, FOLFOX does not reach the MAPK score of a
+BRAF or MEK inhibitor. FOLFIRI is higher only because irinotecan is
+higher, and irinotecan still sits with encorafenib rather than with
+trametinib or cobimetinib. None of the four chemo drugs is inside the
+top 3% of this list on any category. Their immune means are -0.40 to
+-0.57. Their arrest means are 0.03 to 0.20. Their apoptosis means are
+-0.17 to 0.10. Differentiation is 0.33 for folinic acid and 0.23 for
+5-fluorouracil, in the same weak range as the top of this run, and
+-0.33 for irinotecan.
+
+==============================================================================
+Immune
+==============================================================================
+
+The list is mostly negative. The median drug mean is -0.33. Two drugs
+meet the cutoff. Lifirafenib is 0.33 and positive in 9 of 30 tests.
+Copanlisib is 0.20 and positive in 11 of 30. Both means are less than
+one gene per test. Earlier trametinib on this score was -0.45. This is
+not an immune call. The mTOR inhibitors are at the bottom: sirolimus
+-0.73 with 0/30 positive, everolimus -0.67.
+
+==============================================================================
+Arrest
+==============================================================================
+
+The category sits on zero. The best mean is 0.33. Lifirafenib is
+positive in 9 of 30 tests, tunlametinib in 6 of 30. Earlier DMSO was
+0.10 and earlier trametinib was 0.15. Irinotecan, from the other run,
+is 0.20. Nothing here is past the chemotherapy drugs in a way that
+would call arrest.
+
+==============================================================================
+Apoptosis
+==============================================================================
+
+The median drug mean is -0.07. Three drugs meet the cutoff because
+cobimetinib and tunlametinib tie at 0.10.
+
+  Belvarafenib   0.23    7/30 positive   doses 0.40, 0.20, 0.10
+  Cobimetinib    0.10    6/30
+  Tunlametinib   0.10    4/30
+
+Earlier encorafenib, from another run, had an apoptosis mean of 0.40.
+The best drug here is below that, and most tests are not positive.
+Folinic acid is 0.10 on this score, the same as cobimetinib. This is
+not a death-program call.
+
+==============================================================================
+Differentiation
+==============================================================================
+
+The median drug mean is 0.03. Two drugs are kept. Both are about one
+gene every two tests.
+
+  Inavolisib     0.50   18/30 positive   doses 0.05: 0.50, 0.5: 0.00, 5.0: 1.00
+  Belvarafenib   0.47   14/30 positive   doses 0.05: 0.70, 0.5: 0.20, 5.0: 0.50
+
+Inavolisib's mean is the 5.0 uM dose. The middle dose is zero.
+Belvarafenib stays positive at all three doses, with a dip at 0.5 uM.
+Earlier trametinib was 0.30 and folinic acid was 0.33. The top of this
+list is only a little above those. It is the same size of effect as
+the differentiation leaders in the antiviral screen, which were not
+treated as a finding to carry without a hidden-name check.
+
+==============================================================================
+What is worth carrying forward
+==============================================================================
+
+Carry cobimetinib forward on MAPK. It is above earlier trametinib, it
+rises from 0.05 to 5.0 uM, and DUSP6 and SPRY4 fall much more often
+than in the rest of this run, without the matching up calls. ASTX029
+is the ERK inhibitor that does the same gene pattern at a lower mean.
+KIN-2787 is the RAF inhibitor nearest earlier vemurafenib, on SPRY2
+rather than DUSP6.
+
+Do not read BI-3406's mean as the same result. The middle dose falls
+back to the earlier DMSO range, and DUSP6 is not the gene it calls.
+
+Do not treat the MEK class as uniform. Binimetinib and selumetinib,
+both approved MEK inhibitors, sit near zero and predict MAPK genes up.
+Capivasertib and ipatasertib are the clearest opposite result: MAPK
+genes up, score below zero.
+
+FOLFOX, drug by drug, stays near the median of this list or below
+DMSO. FOLFIRI is higher only through irinotecan, and irinotecan remains
+below vemurafenib, trametinib, and cobimetinib, with MAFF predicted up.
+Immune, arrest, and apoptosis do not separate from those chemotherapy
+drugs. Differentiation does not either, once the dose holes are counted.

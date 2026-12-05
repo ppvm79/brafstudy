@@ -1,0 +1,12 @@
+category,rank,name,mean,sd,tests_positive,tests,mean_0.05uM,mean_0.5uM,mean_5.0uM
+MAPK,1,Cobimetinib,3.80,2.34,27,30,1.40,4.70,5.30
+MAPK,2,BI-3406,3.27,2.85,23,30,4.20,0.50,5.10
+immune,1,Lifirafenib,0.33,0.54,9,30,0.40,0.40,0.20
+immune,2,Copanlisib,0.20,0.79,11,30,0.00,-0.10,0.70
+arrest,1,Lifirafenib,0.33,0.54,9,30,0.70,0.20,0.10
+arrest,2,Tunlametinib,0.20,0.40,6,30,0.30,0.20,0.10
+apoptosis,1,Belvarafenib,0.23,0.42,7,30,0.40,0.20,0.10
+apoptosis,2,Cobimetinib,0.10,0.54,6,30,-0.10,0.20,0.20
+apoptosis,2,Tunlametinib,0.10,0.40,4,30,-0.10,0.00,0.40
+differentiation,1,Inavolisib,0.50,0.81,18,30,0.50,0.00,1.00
+differentiation,2,Belvarafenib,0.47,0.50,14,30,0.70,0.20,0.50
