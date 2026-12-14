@@ -67,13 +67,37 @@ pip install -r requirements.txt
 ```
 Set `HF_TOKEN=...` in a local `.env` file (gitignored) if required to download `google/cellgemma-e4b`.
 
-### 2. Run the 83-Second 46-Drug Benchmark (BF16 Scout)
+### 2. Match Your Target Tumor's DNA Profile & Select (or Add) the Baseline Cell Controls
+CellGemma-E4B conditions on a cell's **baseline gene expression profile** (`19,720`-gene vocabulary, library-size normalized to `1543.0` and `log1p`-transformed) rather than raw DNA VCF files. Start by matching your target tumor's **DNA mutation profile** (from tissue NGS or ctDNA such as `Tempus xF+` / `Guardant360` — driver mutation, `MSS`/`MSI-H`, `KRAS`/`NRAS`, `PIK3CA`, `APC`/`TP53`/`SMAD4`) to the closest baseline file in `data/controls/`:
+
+| Control File (`data/controls/`) | Cell Line | Core DNA Mutation Profile |
+| :--- | :--- | :--- |
+| `controls_ht29_pseudobulk.json` *(default)* | `HT-29` | `BRAF V600E`, `MSS`, `APC`, `TP53`, `SMAD4`, `KRAS`-WT, `PIK3CA P449T` (50-cell pseudobulks) |
+| `controls_colo205.json` | `COLO 205` | `BRAF V600E`, `MSS`, `APC`, `TP53`, `SMAD4`, `KRAS`-WT, **`PIK3CA`-WT** |
+| `controls_sw1417.json` | `SW1417` | `BRAF V600E`, `MSS`, `APC`, `TP53`, `SMAD4`, `KRAS`-WT, **`PIK3CA`-WT** |
+| `controls_rko.json` | `RKO` | `BRAF V600E`, `MSI-H`, `PIK3CA H1047R` |
+| `controls_c32.json` | `C32` | `BRAF V600E` melanoma reference |
+
+**To add your own target tumor baseline** (another Tahoe-100M / DepMap cell line or patient-derived organoid scRNA-seq matching your tumor's DNA): save a JSON file in `data/controls/` with the same schema:
+```json
+{
+  "cell_line": "YOUR_MODEL",
+  "mutation": "BRAF p.V600E (MSS, KRAS-WT, PIK3CA-WT)",
+  "genes": ["A1BG", "A1CF", "... (19,720 CellGemma genes)"],
+  "cells": [
+    {"cell_id": "pool_00", "expression": [0.0, 0.12, "... (19,720 log1p values, target_sum=1543.0)"]}
+  ]
+}
+```
+Then pass it to either engine via `--controls data/controls/your_tumor.json` (`src/fast_screen.py`) or `CONTROLS_FILE=data/controls/your_tumor.json` (`src/brafscreen.py`).
+
+### 3. Run the 83-Second 46-Drug Benchmark (BF16 Scout)
 ```bash
 python3 src/fast_screen.py data/libraries/drugs_benchmark_v2_rdkit46.csv \
   --benchmark --n-cells 3 --out results/benchmarks/fast46_bench_v2.csv
 ```
 
-### 3. Screen Any Custom Drug or Combination Library (Across HT-29, COLO 205, or SW1417)
+### 4. Screen Any Custom Drug or Combination Library (Across HT-29, COLO 205, or SW1417)
 ```bash
 # Single agents (with resumable checkpointing & crash-safe h_top archive)
 python3 src/fast_screen.py data/libraries/drugs_12k_clinical_rdkit.csv \
@@ -88,7 +112,7 @@ python3 src/fast_screen.py data/libraries/texas_trials_combos.csv \
   --n-cells 5 --out results/screens/texas_combos_colo205.csv
 ```
 
-### 4. Stage 2 Full 4,096-Token Judge Verification
+### 5. Stage 2 Full 4,096-Token Judge Verification
 ```bash
 N_CELLS=5 MAX_NEW_TOKENS=4096 python3 src/brafscreen.py drugs data/libraries/stage2_singles_rdkit.csv
 N_CELLS=5 MAX_NEW_TOKENS=4096 python3 src/brafscreen.py combos data/libraries/stage2_combos_rdkit.csv
