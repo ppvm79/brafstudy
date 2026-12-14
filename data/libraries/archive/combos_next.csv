@@ -1,0 +1,17 @@
+# Follow-up combinations after the 0.5 uM EGFR run.
+# Run with: python brafscreen.py combos combos_next.csv
+# DMSO and cobimetinib at 0.5 uM are the anchors for this launch.
+# The new pairs are BRAF+MEK, the three-drug set, and the BRAF+EGFR pair at 5.0 uM.
+combo,name,smiles,concentration_uM
+DMSO,DMSO,CS(=O)C,0.5
+Cobimetinib,Cobimetinib,C1CCN[C@@H](C1)C2(CN(C2)C(=O)C3=C(C(=C(C=C3)F)F)NC4=C(C=C(C=C4)I)F)O,0.5
+Encorafenib + Cobimetinib,Encorafenib,C[C@@H](CNC1=NC=CC(=N1)C2=CN(N=C2C3=C(C(=CC(=C3)Cl)NS(=O)(=O)C)F)C(C)C)NC(=O)OC,0.5
+Encorafenib + Cobimetinib,Cobimetinib,C1CCN[C@@H](C1)C2(CN(C2)C(=O)C3=C(C(=C(C=C3)F)F)NC4=C(C=C(C=C4)I)F)O,0.5
+Encorafenib + Cobimetinib + Erlotinib,Encorafenib,C[C@@H](CNC1=NC=CC(=N1)C2=CN(N=C2C3=C(C(=CC(=C3)Cl)NS(=O)(=O)C)F)C(C)C)NC(=O)OC,0.5
+Encorafenib + Cobimetinib + Erlotinib,Cobimetinib,C1CCN[C@@H](C1)C2(CN(C2)C(=O)C3=C(C(=C(C=C3)F)F)NC4=C(C=C(C=C4)I)F)O,0.5
+Encorafenib + Cobimetinib + Erlotinib,Erlotinib,COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC,0.5
+DMSO 5.0,DMSO,CS(=O)C,5.0
+Encorafenib 5.0,Encorafenib,C[C@@H](CNC1=NC=CC(=N1)C2=CN(N=C2C3=C(C(=CC(=C3)Cl)NS(=O)(=O)C)F)C(C)C)NC(=O)OC,5.0
+Erlotinib 5.0,Erlotinib,COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC,5.0
+Encorafenib + Erlotinib 5.0,Encorafenib,C[C@@H](CNC1=NC=CC(=N1)C2=CN(N=C2C3=C(C(=CC(=C3)Cl)NS(=O)(=O)C)F)C(C)C)NC(=O)OC,5.0
+Encorafenib + Erlotinib 5.0,Erlotinib,COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC,5.0

@@ -1,0 +1,3 @@
+# Single-drug screen: Hydroxychloroquine (RDKit canonical aromatic SMILES, PubChem CID verified).
+name,smiles,concentration_uM
+Hydroxychloroquine,CCN(CCO)CCCC(C)Nc1ccnc2cc(Cl)ccc12,5.0

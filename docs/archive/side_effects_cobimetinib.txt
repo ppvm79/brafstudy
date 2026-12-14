@@ -1,0 +1,223 @@
+Side effects of cobimetinib compared with FOLFOX and FOLFIRI
+Sources are the US labels. Rates come from different trials and cannot be
+read as one head-to-head experiment. This is not a treatment recommendation.
+The CellGemma scores are gene counts, not evidence of clinical effect.
+
+Which dose is "maximum effect"
+Cobimetinib's MAPK score in this project was already high at 0.5 uM and
+did not require 5.0 uM.
+
+  Dec 4 run, named          0.05: 1.40    0.5: 4.70    5.0: 5.30
+  Dec 5 run, named          0.05: 1.10    0.5: 5.10    5.0: 4.10
+  Dec 5 run, name hidden    0.05: 0.60    0.5: 4.50    5.0: 3.80
+
+The approved cobimetinib dose is 60 mg by mouth once daily for 21 days of
+each 28-day cycle, given with vemurafenib 960 mg twice daily (Cotellic
+label, section 2.2). At that dose the label reports a steady-state total
+Cmax of 273 ng/mL. The free base molecular weight is 531.3, so 273 ng/mL
+is 0.51 uM. Cobimetinib is 95% bound to plasma protein, so the unbound
+peak is about 0.026 uM. The screen prompt uses a nominal concentration
+and does not apply protein binding. On that nominal scale, the labeled
+total peak matches the 0.5 uM row, which is where the MAPK score had
+reached its high plateau. The 5.0 uM row is about ten times the labeled
+total peak.
+
+The chemotherapy drugs did not show that kind of plateau. Their clinical
+doses are the standard regimen doses, which are already set by toxicity.
+
+  5-Fluorouracil   screen MAPK 0.53   doses 0.10, 0.50, 1.00
+  Folinic acid     screen MAPK -0.27  doses -0.90, -1.70, 1.80
+  Oxaliplatin      screen MAPK 0.57   doses 0.30, 1.00, 0.40
+  Irinotecan       screen MAPK 0.97   doses 0.50, 1.30, 1.10
+
+Oxaliplatin 85 mg/m2, the dose in both FOLFOX and the oxaliplatin label,
+gives an ultrafiltrable platinum Cmax of 0.814 mcg/mL (label section
+12.3). As platinum, that is about 4.2 uM, next to the 5.0 uM screen row.
+At 5.0 uM the oxaliplatin MAPK score was 0.40.
+
+Irinotecan in the infusional FOLFIRI-type regimen is 180 mg/m2. The
+Camptosar label tabulates 125 mg/m2, not 180. At 125 mg/m2 the parent
+drug Cmax is 1,660 ng/mL, about 2.8 uM, and the active metabolite SN-38
+peaks at 26.3 ng/mL, about 0.07 uM. Parent drug at 180 mg/m2 remains in
+the range of the 5.0 uM screen row. SN-38, which carries the
+cytotoxicity, stays near the 0.05 uM row. The screen used the parent
+SMILES, not SN-38. At 5.0 uM the parent-drug MAPK score was 1.10.
+
+The fluorouracil label for colorectal cancer gives 400 mg/m2 as a bolus
+on day 1, then 2,400 to 3,000 mg/m2 over 46 hours, every two weeks. It
+does not report a plasma Cmax. After a bolus the half-life is 8 to 20
+minutes. The oxaliplatin and irinotecan trial tables below used an older
+infusion, 600 mg/m2 over 22 hours on two consecutive days, plus a
+400 mg/m2 bolus. Leucovorin in those tables is 200 mg/m2. Current
+mFOLFOX6 and FOLFIRI use a larger single 46-hour fluorouracil infusion
+and often 400 mg/m2 of leucovorin. The percentages below belong to the
+labeled trial regimens, not to that newer schedule.
+
+Cobimetinib side effects at 60 mg
+The melanoma numbers are from coBRIM (Trial 1 in the Cotellic label):
+cobimetinib plus vemurafenib (n=247) against vemurafenib alone (n=246).
+They are combination rates. A separate single-arm histiocytosis trial
+gave cobimetinib alone to 26 patients. That sample is small and has no
+control arm.
+
+At the combination dose, 15% of patients stopped cobimetinib for an
+adverse reaction. The usual reasons were liver-test abnormalities, rash,
+fever, and retinal detachment. Dose interruption or reduction occurred
+in 55%, most often for rash (11%), diarrhea (9%), chorioretinopathy
+(7%), fever (6%), vomiting (6%), nausea (5%), and CPK elevation (4.9%).
+
+Effects that rose when cobimetinib was added to vemurafenib, all grades
+and grades 3–4:
+
+  Diarrhea                  60% (6%)     versus 31% (1%)
+  Nausea                    41% (1%)     versus 25% (1%)
+  Vomiting                  24% (1%)     versus 13% (1%)
+  Photosensitivity          46% (4%)     versus 35% (0%)
+  Acneiform dermatitis      16% (2%)     versus 11% (1%)
+  Fever                     28% (2%)     versus 23% (0%)
+  Hypertension              15% (4%)     versus 8% (2%)
+  Hemorrhage                13% (1%)     versus 7% (<1%)
+  Impaired vision           15% (<1%)    versus 4% (0%)
+  Chorioretinopathy         13% (<1%)    versus <1% (0%)
+  Retinal detachment        12% (2%)     versus <1% (0%)
+  Serous retinopathy, any   26% on the combination
+  CPK elevation             79% (14%)    versus 16% (0.5%)
+  Increased AST             73% (8%)     versus 44% (2.1%)
+  Increased ALT             68% (11%)    versus 55% (5%)
+  Hypophosphatemia          68% (12%)    versus 38% (6%)
+
+Grade 2 or 3 decrease in ejection fraction occurred in 26% on the
+combination and 19% on vemurafenib alone. Median time to the first drop
+was 4 months. Grade 3–4 CPK with a rise in creatinine occurred in 3.6%.
+One patient in each arm had retinal vein occlusion. Cerebral hemorrhage
+occurred in 0.8% on the combination and in none on vemurafenib alone.
+
+Cutaneous squamous cell carcinoma or keratoacanthoma was less common
+with cobimetinib added: 6%, against 20% on vemurafenib alone.
+
+On cobimetinib alone, in 26 patients with histiocytosis: diarrhea 62%
+(8% grade 3 or worse), nausea 46%, vomiting 27%, acneiform dermatitis
+65% (no grade 3), rash events 81% (grades 1–2), hemorrhage 19% (all
+grade 1), grade 3–4 ejection-fraction events 12%, grade 3–4 CPK 27%,
+grade 3–4 AST 9%, grade 3–4 ALT 5%.
+
+Platelet toxicity is not the limiter. On the melanoma combination,
+thrombocytopenia was 18% and no grade 3–4 cases were listed. Anemia was
+common (69%) and mostly low grade (2.5% grade 3–4).
+
+FOLFOX at oxaliplatin 85 mg/m2
+FOLFOX here is oxaliplatin plus fluorouracil plus leucovorin. The
+oxaliplatin label's previously untreated advanced colorectal trial
+(n=259 on oxaliplatin plus fluorouracil/leucovorin) is the closest
+labeled table. The same trial had an irinotecan plus fluorouracil/
+leucovorin arm (n=256). Oxaliplatin carries a boxed warning for
+hypersensitivity, including anaphylaxis.
+
+All grades, then grades 3–4, on oxaliplatin plus fluorouracil/leucovorin:
+
+  Neuropathy         82% (19%)
+  Paresthesia        77% (18%)
+  Cold-triggered throat dysesthesia   38% (2%)
+  Nausea             71% (6%)
+  Diarrhea           56% (12%)
+  Vomiting           41% (4%)
+  Stomatitis         38% (0% grade 3–4 in this table)
+  Fatigue            70% (7%)
+  Neutropenia        81% (53%)
+  Thrombocytopenia   71% (5%)
+  Leukopenia         85% (20%)
+
+Acute neuropathy occurred in about 56% of patients on the combination
+and in about 30% of patients in any one cycle. It starts within hours
+to 2 days, is made worse by cold, and usually resolves within 14 days.
+Delayed neuropathy, still present after 14 days, occurred in 48%. In
+the adjuvant colon trial, any-grade neuropathy was 92% and grade 3 was
+13% during treatment. At 18 months after the last cycle, 21% still had
+some neuropathy and 1% still had grade 3. Grade 3–4 neutropenia on this
+combination is given as 41% to 44% across the colorectal trials in the
+warnings section, and 53% in the previously untreated table above.
+Sepsis, including fatal sepsis, has occurred. Allergic reactions in the
+adjuvant table were 10% (3% grade 3–4).
+
+Fluorouracil adds its own list at these doses: myelosuppression with
+the neutrophil nadir at 9 to 14 days, mucositis, diarrhea, hand-foot
+syndrome (more common with the infusion than with the bolus), and
+cardiotoxicity (angina, ischemia, arrhythmia, heart failure), reported
+from postmarketing experience rather than as a trial percentage.
+Patients with complete DPD deficiency can have early, severe, and fatal
+toxicity. No fluorouracil dose has been shown to be safe for them.
+Leucovorin has essentially no side-effect list of its own beyond
+allergic reactions. It increases fluorouracil toxicity. The leucovorin
+label states that stomatitis and diarrhea are more common, and can be
+more severe and longer, when leucovorin is given with fluorouracil.
+
+FOLFIRI at irinotecan 180 mg/m2
+FOLFIRI is irinotecan plus the same fluorouracil and leucovorin.
+Camptosar carries a boxed warning for diarrhea and myelosuppression.
+Study 2 in that label is the infusional schedule: irinotecan 180 mg/m2
+on days 1, 15, and 29, with fluorouracil/leucovorin, on a 6-week cycle
+(n=145). All grades, then grades 3–4:
+
+  Late diarrhea           72% (14%)
+  Cholinergic syndrome    28% (1.4%)
+  Nausea                  67% (2%)
+  Vomiting                45% (3.5%)
+  Mucositis               40% (4%)
+  Neutropenia             82% (46%)
+  Leukopenia              81% (17%)
+  Anemia                  97% (2%)
+
+Late diarrhea begins more than 24 hours after the dose. The label
+describes it as able to cause dehydration, electrolyte loss, and
+sepsis, and says patients should have loperamide available. Early
+diarrhea and the cholinergic syndrome (cramping, salivation, tearing,
+sweating) occur during or soon after the infusion. Grade 4 neutropenia
+was 9.8% on this infusional combination. One death from neutropenic
+sepsis was counted as potentially related to treatment in this study
+(0.7%).
+
+The weekly bolus combination in the same label was harder on the bowel:
+late diarrhea grades 3–4 in 23%, and grade 4 neutropenia in 24%
+(n=225). That is a different schedule from current FOLFIRI. The
+oxaliplatin label's irinotecan arm, also a bolus-style combination,
+had grade 3–4 diarrhea in 29%.
+
+Fluorouracil and leucovorin contribute the same mucositis, hand-foot
+syndrome, cardiotoxicity, and DPD risk as in FOLFOX. Neuropathy is not
+the irinotecan problem. In the oxaliplatin trial, the irinotecan arm
+had neuropathy in 18% (2% grade 3–4), against 82% (19%) on oxaliplatin.
+
+What differs at these doses
+Diarrhea and nausea occur with cobimetinib and with both chemotherapy
+regimens. The grade 3–4 diarrhea rate was 6% for cobimetinib plus
+vemurafenib, 12% for oxaliplatin plus fluorouracil/leucovorin, and 14%
+for infusional irinotecan plus fluorouracil/leucovorin. Those three
+numbers are from three different trials.
+
+The toxicities that are characteristic, at the labeled doses above, do
+not overlap:
+
+  Cobimetinib    serous retinopathy, CPK elevation and rhabdomyolysis,
+                 drop in ejection fraction, acneiform rash. Platelet
+                 suppression is minor. The melanoma label is the
+                 combination with vemurafenib, which itself causes
+                 photosensitivity, rash, and second skin cancers.
+  FOLFOX         cumulative sensory neuropathy, including a fraction
+                 that is still present a year and a half later;
+                 grade 3–4 neutropenia near half of patients;
+                 hypersensitivity.
+  FOLFIRI        late diarrhea that can become dehydrating, early
+                 cholinergic symptoms, and grade 3–4 neutropenia near
+                 half of patients. The active metabolite peaks near
+                 0.07 uM, while the parent drug peaks in the low
+                 micromolar range.
+  Fluorouracil   mucositis, hand-foot syndrome, and rare cardiotoxicity,
+                 on both regimens, with fatal early toxicity if DPD is
+                 absent. Leucovorin makes the gastrointestinal toxicity
+                 of fluorouracil worse rather than adding a separate one.
+
+Cobimetinib at its labeled peak sits on the screen dose where the MAPK
+score was already high. Oxaliplatin and parent irinotecan at their
+standard peaks sit on the 5 uM screen dose, where their MAPK scores
+were 0.40 and 1.10. The side-effect lists above are the costs of those
+labeled doses, not a ranking of which drug to give.

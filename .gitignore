@@ -1,3 +1,22 @@
+# Secrets & local environment
 .env
+.vscode/
 __pycache__/
 *.pyc
+*.pyo
+
+# Personal / binary clinical reports (keep strictly local)
+reports/
+*.docx
+*.epub
+*.pdf
+
+# Large local reference datasets, caches, raw rollout dumps & h_top binary archives
+data/reference/
+results/archives/
+results/raw/
+results/logs/
+*.npz
+*.npy
+*.log
+*.DONE

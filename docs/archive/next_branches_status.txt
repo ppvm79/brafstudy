@@ -1,0 +1,12 @@
+[2026-12-09 12:27:50] Queue manager started. Watching rdkit46 PID=4046403 (strict 1-GPU-job-at-a-time).
+[2026-12-09 16:44:20] rdkit46 brafscreen.py exited! Waiting 20s for rdkit46_eval.txt to finish writing...
+[2026-12-09 16:44:40] rdkit46 validation metrics: {'med_rho': 0.406, 'med_r': 0.616, 'pool_rho': 0.471, 'pool_r': 0.683, 'cg_med': 0.607}
+[2026-12-09 16:44:40] GATE PASSED (med_rho=0.406, med_r=0.616)! Launching Branch A and Branch B sequentially on RTX 3090.
+[2026-12-09 16:44:40] Starting Branch A: 27 Next-Gen Post-BRAF/EGFR Backup Drugs (RDKit SMILES, HT-29): N_CELLS=5 MAX_NEW_TOKENS=4096 drugs drugs_nextgen_backup_rdkit.csv
+[2026-12-09 19:36:06] Finished Branch A: 27 Next-Gen Post-BRAF/EGFR Backup Drugs (RDKit SMILES, HT-29) cleanly (exit 0).
+[2026-12-09 19:36:08] Wrote summary (27 conditions) to /home/faverfi/brafstudy/nextgen_backup_summary.txt
+[2026-12-09 19:36:08] Starting Branch B: 14 High-Rationale Non-SOC Backup Combinations (RDKit SMILES, HT-29): N_CELLS=5 MAX_NEW_TOKENS=4096 combos combos_nextgen_rdkit.csv
+[2026-12-09 21:18:21] Finished Branch B: 14 High-Rationale Non-SOC Backup Combinations (RDKit SMILES, HT-29) cleanly (exit 0).
+[2026-12-09 21:18:21] Wrote summary (14 conditions) to /home/faverfi/brafstudy/combos_nextgen_summary.txt
+[2026-12-09 21:18:21] All queued GPU branches finished!
+[2026-12-12 19:39:58] Wrote summary (11 conditions) to igan_crc_summary.txt

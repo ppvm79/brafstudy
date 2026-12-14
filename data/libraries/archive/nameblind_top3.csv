@@ -1,0 +1,7 @@
+category,rank,name,mean,sd,tests_positive,tests,mean_0.05uM,mean_0.5uM,mean_5.0uM
+MAPK,1,Cobimetinib,3.43,2.20,28,30,1.10,5.10,4.10
+immune,1,Refametinib,0.57,0.76,15,30,0.30,1.10,0.30
+arrest,1,Cobimetinib,0.23,0.42,7,30,0.70,0.00,0.00
+arrest,1,RO4987655,0.23,0.42,7,30,0.60,0.00,0.10
+apoptosis,1,Mocetinostat,0.30,0.46,9,30,0.40,0.30,0.20
+differentiation,1,Mocetinostat,0.47,0.50,14,30,0.60,0.10,0.70

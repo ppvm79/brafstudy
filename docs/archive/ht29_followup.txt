@@ -1,0 +1,22 @@
+HT-29 5.0 uM pass 2026-12-05T17:13:23
+DMSO MAPK mean 1.10. Cutoff 2.60.
+A drug needed that mean, 7 of 10 tests positive, and DUSP6, SPRY2, or SPRY4 down in at least 3 of 10.
+
+Abiraterone Acetate  mean 5.70  positive 10/10  focus 9/10
+Alamifovir  mean 5.10  positive 10/10  focus 8/10
+Cobimetinib  mean 5.10  positive 10/10  focus 7/10
+Fialuridine  mean 4.30  positive 10/10  focus 7/10
+Cobicistat  mean 4.20  positive 9/10  focus 4/10
+Pimodivir  mean 3.80  positive 10/10  focus 3/10
+Lonafarnib  mean 3.80  positive 10/10  focus 4/10
+Nirmatrelvir  mean 3.30  positive 10/10  focus 5/10
+ASTX029  mean 3.30  positive 9/10  focus 4/10
+Tunlametinib  mean 3.20  positive 9/10  focus 6/10
+Enisamium iodide  mean 3.10  positive 10/10  focus 3/10
+Valacyclovir  mean 3.00  positive 10/10  focus 5/10
+Tegobuvir  mean 3.00  positive 10/10  focus 8/10
+Lumicitabine  mean 2.90  positive 10/10  focus 4/10
+Belvarafenib  mean 2.70  positive 9/10  focus 3/10
+RO4987655  mean 2.70  positive 9/10  focus 4/10
+
+16 drugs plus DMSO, at 0.05 and 0.5 uM, written to drugs.csv.

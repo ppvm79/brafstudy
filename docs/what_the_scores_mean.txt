@@ -1,0 +1,101 @@
+What these scores mean
+HT-29 screen, written so the gene names are readable without a cancer background.
+
+This file explains the project. It is not a treatment recommendation and it is not a description of any one person's tumor.
+
+
+1. What the screen is
+
+The program asks a model, CellGemma, what a lab-grown colon cancer cell would do to its genes after a drug. The cell line is called HT-29. It carries a common change, BRAF V600E. Ten individual cells are tested. The model answers with a list of genes it expects to go up and genes it expects to go down.
+
+A score is a count of names on that list. It is not a measurement of cell death, tumor shrinkage, or how a person will feel. A high score means "more of the genes we were watching moved in the direction we defined."
+
+
+2. The growth relay
+
+Cells use a chain of proteins to pass a "keep growing" signal inward. One common chain is:
+
+    a signal outside the cell
+    -> BRAF
+    -> MEK
+    -> ERK
+    -> genes that favor growth
+
+People often call this whole chain MAPK, or the ERK pathway. Same relay, different names.
+
+BRAF V600E is a stuck switch in BRAF. The protein stays active even when the cell did not ask for growth. The relay downstream of it, MEK and ERK, stays on. That is the situation in HT-29, and in many melanomas and a fraction of colorectal cancers.
+
+Cobimetinib blocks MEK, the next protein after BRAF. If the block works, ERK quiets down and the genes that ERK had been turning on quiet down with it. Encorafenib blocks BRAF itself. Erlotinib blocks EGFR, a receiver on the outside of the cell that can feed this relay from above. Cetuximab, the antibody used with encorafenib in colorectal cancer, also blocks EGFR. Cetuximab has no small-molecule structure, so this screen cannot test it. Erlotinib was the stand-in.
+
+
+3. What the MAPK score counts
+
+The MAPK score watches 27 genes that tend to be on while this relay is running. The list is in genes.csv. Each of those genes predicted to go down adds 1 point. If one of them is predicted to go up, it subtracts 1. A higher score means the model thinks the growth relay got quieter.
+
+DMSO is the solvent with no drug. Its score is the noise floor. On these HT-29 cells, DMSO at 0.5 µM has sat at a MAPK mean of 0.50. A drug has to clear that floor, on most of the 10 cells, before the score is interesting.
+
+Cobimetinib at 0.5 µM, close to the peak amount described on its label, has scored about 4 to 4.5. That means roughly four of the watched genes went down per cell, and all 10 cells did something in that direction. That is the result this project has been comparing everything else against.
+
+
+4. Why the names DUSP6 and SPRY kept coming up
+
+They are not a second disease and not a drug target we were hunting. They are part of the cell's own reply to the relay.
+
+When ERK is running hard, the cell makes proteins that push back on it. DUSP6 is one of those brakes. SPRY2 and SPRY4, the sprouty genes, are two more. SPRED1 and SPRED2 are in the same family of brakes. Their presence is a footprint: the relay has been on long enough for the cell to build the brakes.
+
+When a MEK blocker quiets ERK, the cell needs fewer of those brakes, so DUSP6, SPRY2, SPRY4, and the SPRED genes go down. Seeing them go down is evidence that the footprint faded, which is what a real MEK block looks like in this model.
+
+Other genes on the same list, especially EGR1, FOS, and FOSL1, also go down when the relay quiets. They are less specific. They move when cells are stressed, and DMSO itself often calls EGR1 down. A drug that only moves EGR1 and FOS can get a MAPK score of 2 or 3 without ever touching the brake genes. That is why those results were set aside. The score went up, but the footprint of this particular relay did not fade.
+
+A useful shorthand: "DUSP6 or SPRY went down" means "the signature of the stuck growth relay got quieter." It does not mean those genes are the cancer.
+
+
+5. The other four scores, in the same spirit
+
+Each is another short gene list, counted the same way.
+
+Immune. Genes the cell uses to be seen by immune cells, such as HLA-A, HLA-B, and B2M. Higher means the model predicts the cell is easier to notice. In the cytokine test, interferon-beta raised this score by turning those genes up. That is the ordinary interferon effect.
+
+Arrest. Genes involved in stopping division. This score stayed near zero for the drugs and cytokines tested here.
+
+Apoptosis. Genes involved in a cell-death program. Near zero in these runs. A high MAPK score is not a prediction that the cell dies.
+
+Differentiation. In melanoma, a shift away from a more aggressive cell state. Near zero here. HT-29 is a colon cell, so this list was never the right one to lean on.
+
+
+6. The drug results, translated
+
+Cobimetinib, alone, at 0.5 µM: MAPK about 4.4, all 10 cells positive, and the brake genes (SPRY4, SPRED1, and their relatives) went down. In this screen, the growth relay got quieter. This matched an earlier run of the same drug, so the result is stable.
+
+Encorafenib, the BRAF blocker, at 0.5 and at 5.0 µM: MAPK about 0.4, same neighborhood as DMSO. In this model and these cells, blocking BRAF alone did not quiet the relay.
+
+Erlotinib, the EGFR pill, alone: also near DMSO at 0.5 µM, and about the same as DMSO at 5.0 µM.
+
+Cobimetinib plus erlotinib: MAPK fell from 4.4 to 2.3. Adding the EGFR pill made the cobimetinib footprint weaker.
+
+Encorafenib plus cobimetinib: MAPK 2.0, and the SPRY brake genes no longer went down. Adding the BRAF blocker also made the cobimetinib result weaker.
+
+Encorafenib plus erlotinib, including at 5.0 µM: MAPK 1.9 against DMSO 0.9 at that dose. Above the solvent, far below cobimetinib, and without the brake-gene footprint.
+
+The three-drug combination was the lowest of the cobimetinib-containing rows, MAPK 1.5.
+
+Read as a group: on this cell line, in this model, cobimetinib alone quieted the relay. Pairing it with the other two drugs did not improve that. It diluted it.
+
+
+7. What the clinical regimen is doing, and why the screen is a poor copy of it
+
+In BRAF V600E colorectal cancer, blocking BRAF often fails by itself because the cell turns EGFR back on and the relay restarts. The regimen used for that cancer is encorafenib plus cetuximab, an antibody against EGFR. A MEK blocker can be added as a third drug. Melanoma is different: it has little EGFR, and cobimetinib is approved there together with a BRAF blocker, not alone.
+
+This screen did not test cetuximab. It tested erlotinib, a different EGFR drug, as a pair of chemical structures in one prompt, on one cell line, as a single snapshot. A flat result there does not revise the regimen patients are given. It says this particular model did not show an added benefit from these particular pairs.
+
+
+8. What the cytokine test said
+
+Cytokines are protein signals, not pills. They were not expected to quiet the BRAF relay, and they did not. Interferon-beta raised the immune score, by turning on HLA and B2M. That is what interferons are already known to do. Nothing in that run looked like cobimetinib.
+
+
+9. What this cannot decide
+
+The model predicts gene lists. It does not see a tumor, a scan, a side effect, or a person. HT-29 is one colorectal cell line with BRAF V600E. It is not a substitute for a biopsy. A high score is a reason to keep a drug on a research list. It is not evidence that the drug will help someone, and a low score is not evidence that a prescribed regimen is the wrong one.
+
+The one drug this screen keeps returning to is cobimetinib, and only as a quieter growth relay in these cells. Whether that matters for a particular person is a question for the physicians who know the cancer, the organ, and the rest of the treatment. This project does not answer it.

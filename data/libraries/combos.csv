@@ -1,0 +1,14 @@
+# EGFR escape test on HT-29. Run with: python brafscreen.py combos
+# Rows that share a combo name are one prompt. Each drug is written in full,
+# one after another. Every component is 0.5 uM, the dose where cobimetinib
+# already scored on these cells. Encorafenib is the PubChem structure.
+# Erlotinib stands in for cetuximab, which is an antibody and has no SMILES.
+combo,name,smiles,concentration_uM
+DMSO,DMSO,CS(=O)C,0.5
+Cobimetinib,Cobimetinib,C1CCN[C@@H](C1)C2(CN(C2)C(=O)C3=C(C(=C(C=C3)F)F)NC4=C(C=C(C=C4)I)F)O,0.5
+Encorafenib,Encorafenib,C[C@@H](CNC1=NC=CC(=N1)C2=CN(N=C2C3=C(C(=CC(=C3)Cl)NS(=O)(=O)C)F)C(C)C)NC(=O)OC,0.5
+Erlotinib,Erlotinib,COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC,0.5
+Cobimetinib + Erlotinib,Cobimetinib,C1CCN[C@@H](C1)C2(CN(C2)C(=O)C3=C(C(=C(C=C3)F)F)NC4=C(C=C(C=C4)I)F)O,0.5
+Cobimetinib + Erlotinib,Erlotinib,COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC,0.5
+Encorafenib + Erlotinib,Encorafenib,C[C@@H](CNC1=NC=CC(=N1)C2=CN(N=C2C3=C(C(=CC(=C3)Cl)NS(=O)(=O)C)F)C(C)C)NC(=O)OC,0.5
+Encorafenib + Erlotinib,Erlotinib,COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC,0.5

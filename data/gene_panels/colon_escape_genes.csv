@@ -1,0 +1,19 @@
+# Colon differentiation and EGFR/ERBB adaptive-escape panel (replaces melanoma differentiation_genes.csv).
+# effect=on: colon epithelial differentiation markers (higher is more differentiated).
+# effect=off: RTK/EGFR escape receptors, ligands, and EMT markers (higher opposes treatment).
+gene,effect
+CDX2,on
+KRT20,on
+MUC2,on
+VIL1,on
+EGFR,off
+ERBB2,off
+ERBB3,off
+TGFA,off
+AREG,off
+EREG,off
+HBEGF,off
+VIM,off
+ZEB1,off
+SNAI1,off
+SNAI2,off

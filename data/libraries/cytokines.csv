@@ -1,0 +1,26 @@
+# Sample of 20 cytokines for HT-29.
+# Run with: python brafscreen.py cytokines
+# The prompt is the gene symbol plus its CellGemma knowledge-graph sentence.
+# No SMILES and no concentration are sent. The script adds DMSO at 5.0 uM,
+# using the normal drug prompt, as the vehicle for the same run.
+name,gene
+IFN-gamma,IFNG
+IFN-beta,IFNB1
+IFN-alpha2,IFNA2
+IFN-lambda1,IFNL1
+IL-2,IL2
+IL-4,IL4
+IL-6,IL6
+IL-10,IL10
+IL-12,IL12A
+IL-15,IL15
+IL-17A,IL17A
+IL-18,IL18
+IL-21,IL21
+IL-22,IL22
+IL-23,IL23A
+TNF-alpha,TNF
+IL-1beta,IL1B
+TGF-beta1,TGFB1
+GM-CSF,CSF2
+Oncostatin M,OSM

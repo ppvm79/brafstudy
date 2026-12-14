@@ -1,0 +1,122 @@
+HT-29 Screen Audit, Tahoe-100M Ground Truth, and Pipeline v2 Summary
+Date: 2026-12-06
+
+BOUNDARY NOTICE
+This project is a computational analysis of public lab cell-line expression data
+and model predictions on HT-29 colorectal cancer cells (BRAF p.V600E). It does
+not measure cell death, tumor shrinkage, clinical safety, or patient outcomes.
+Nothing in this file or repository is a treatment recommendation, a reason to
+change prescribed therapy, or a substitute for oncology care and clinical trials.
+
+
+1. REAL TAHOE-100M EXPERIMENTAL GROUND TRUTH ON HT-29
+File: tahoe_ht29_groundtruth.csv (150,190 rows; all 379 drugs measured on HT-29
+in Tahoe-100M pseudobulk differential expression, shards 0041-0061, across 115
+watched MAPK, immune, arrest, apoptosis, and colon/RTK genes).
+
+Core ERK panel (12 specific ERK output/feedback genes, colon_mapk_genes.csv):
+DUSP6, DUSP4, DUSP5, SPRY2, SPRY4, SPRED1, SPRED2, ETV4, ETV5, FOSL1, PHLDA1, CCND1.
+More negative ERK_LFC = stronger measured pathway shutdown in real HT-29 cells.
+
+Key benchmark drugs in real Tahoe-100M HT-29 cells (n_cells_trt = 563 to 4,512,
+except Encorafenib 0.5 uM n=5 and Lonafarnib 5.0 uM n=66):
+
+  Drug                  Dose   Plate   nTrt   ERK_LFC   sigDn   DUSP6   SPRY4   ERBB3   Arrest
+  Trametinib            5.00       3   1823    -2.630   11/12   -5.08   -4.10   +0.60    +0.95
+  Trametinib            5.00      12   3074    -2.189   12/12   -3.49   -3.62   +0.60    +0.12
+  Trametinib            0.05      10   1455    -1.872   11/12   -2.82   -3.05   +0.36    +0.02
+  Trametinib            0.50      11   1476    -1.770   12/12   -2.27   -2.43   +0.49    +0.09
+  Cobimetinib           5.00       9    817    -2.119   11/12   -3.77   -2.02   +0.58    +0.48
+  Cobimetinib           0.50       8   1230    -1.819   11/12   -2.15   -3.01   +0.42    -0.05
+  Cobimetinib           0.05       7    789    -1.023    4/12   -1.56   -2.10   +0.28    +0.10
+  Binimetinib           5.00      12   3507    -1.746   11/12   -2.18   -2.26   +0.44    +0.42
+  Binimetinib           0.50       2   1867    -1.441   12/12   -0.61   -1.81   +0.60    +0.51
+  Binimetinib           0.50      11   1780    -1.308    9/12   -1.96   -0.96   +0.24    +0.12
+  Vemurafenib           5.00       3   1748    -1.198    9/12   -0.84   -1.49   +0.04    +0.52
+  Encorafenib           5.00       3   2807    -1.027    8/12   -1.30   -0.67   +0.33    +0.64
+  Dabrafenib            0.50       2   1642    -0.423    4/12   +0.46   -0.93   +0.46    -0.20
+  Erlotinib             0.50       8   2775    -0.360    3/12   +0.19   -1.18   -0.04    -0.29
+  Erlotinib             5.00       9   1141    -0.122    0/12   -0.38   +0.28   +0.18    +0.08
+  Gefitinib             5.00      12   3443    -0.174    0/12   -0.21   -0.31   +0.25    +0.38
+  Abiraterone acetate   5.00      12   1851    -0.090    0/12   -0.28   -0.40   +0.06    -0.12
+  Abiraterone acetate   0.50      11   1783    -0.149    1/12   -0.37   +0.06   +0.22    +0.12
+
+Other strong real-lab HT-29 ERK suppressors in Tahoe-100M (nTrt >= 50):
+  RMC-6236 (5.0 uM, n=2092):      ERK_LFC -1.815 (11/12 down, DUSP6 -2.56, SPRY4 -3.05, Arrest +0.91)
+  Bimiralisib (5.0 uM, n=1738):   ERK_LFC -1.771 (11/12 down, DUSP6 -3.83, SPRY4 -2.31, Arrest +1.21)
+  Elimusertib HCl (5.0 uM, n=430):ERK_LFC -1.754 (9/12 down, Arrest +1.21)
+  Afatinib (5.0 uM, n=1638):      ERK_LFC -1.502 (9/12 down, DUSP6 -2.22, SPRY4 -1.76, Arrest +0.37)
+
+What this ground truth showed about the old v1 CellGemma screen:
+- Cobimetinib was a true positive.
+- Abiraterone acetate (ranked #1 at 5.0 uM in v1 at 5.70) was a complete false
+  positive (real HT-29 ERK_LFC -0.090, 0/12 genes down).
+- Trametinib, Vemurafenib, and Encorafenib were missed in v1 largely because their
+  SMILES in drugs_all.csv were wrong.
+- Binimetinib was a real false negative of v1 (real HT-29 ERK_LFC -1.44 at 0.5 uM,
+  -1.75 at 5.0 uM; v1 scored 0.70 despite a correct SMILES).
+- ERBB3 rose (+0.42 to +0.81 log2FC) across all three MEK inhibitors, consistent
+  with adaptive RTK feedback in colorectal BRAF V600E cells.
+
+
+2. PROGRAMMATIC SMILES AUDIT (286 DRUGS IN drugs_all.csv)
+Files: smiles_audit.csv, drugs_verified.csv, drugs_benchmark_v2.csv
+
+Every unique drug in drugs_all.csv (286 structures) was verified against PubChem
+by comparing InChIKey of the drug name against InChIKey of the local SMILES:
+- Exact InChIKey match:          269 / 286
+- Connectivity match (stereo/charge diff): 9 / 286
+- Free base vs salt (same parent): 2 / 286 (FV-100, GC376)
+- Alias/component verified by CID: 2 / 286 (Ivermectin B1a CID 4330618, PMA CID 27924)
+- Genuinely WRONG structures:      4 / 286:
+    1. Vemurafenib (missing Cl, S, azaindole; invalid/nonexistent in PubChem)
+    2. Dabrafenib  (wrong isomer: 2,4-difluoro instead of 2,6-difluorophenyl)
+    3. Encorafenib (wrong molecule; missing Cl, F, S, sulfonamide)
+    4. Trametinib  (wrong molecule; missing I, cyclopropyl, pyridopyrimidinedione)
+
+All four wrong structures were corrected in drugs_verified.csv and
+drugs_benchmark_v2.csv. Historical files (drugs_all.csv, results.csv) were kept
+unchanged as an archive.
+
+
+3. FIXES TO brafscreen.py (v2 PIPELINE)
+- ExpressionDecoder reconstruction: parse_and_score() now runs tahoe_decoder via
+  reconstruct() to compute continuous post-perturbation expression and predicted
+  log-scale delta from control (predicted_expr - ctrl_expr), directly comparable
+  to Tahoe-100M ground truth.
+- Generation depth: max_new_tokens increased from 256 (which truncated 100% of
+  v1 HT-29 outputs at 128 gene calls) to 1024, with explicit truncation tracking.
+- Symmetric count scoring: removed the 30-up vs all-down asymmetry. Both up and
+  down now use the same rank cutoff (TOP_K_SCORE=50), and genes called both + and
+  - in the same generation are excluded from counts and logged in n_contradictions.
+- Reproducibility & safe imports: fixed random seed (SEED=42) and guarded model
+  loading under if __name__ == "__main__".
+- Schema safety: v2 runs append to results_v2.csv so legacy results.csv is never
+  corrupted.
+
+
+4. PSEUDOBULKED HT-29 CONTROLS AND COLON-SPECIFIC GENE PANELS
+- controls_ht29_pseudobulk.json: built from 500 Tahoe-100M HT-29 DMSO_TF cells
+  grouped into 10 disjoint 50-cell pseudobulks, normalized to target sum 1543.0
+  and log1p transformed (matching CellGemma's official Tahoe controls_sample.json).
+  Nonzero genes rose from 890-1,644 (single cells) to 9,046-9,824. Baseline
+  expression of DUSP6 (10/10), DUSP5 (10/10), SPRY4 (9/10), SPRY2 (7/10), and
+  DUSP4 (7/10) is now present (all five were 0/10 in the single-cell file).
+- colon_mapk_genes.csv: 12 specific ERK output/feedback markers (separating them
+  from generic stress genes like EGR1/FOS and pathway kinases).
+- colon_immune_genes.csv: 30 immune genes with the 5 melanoma pigment antigens
+  (MLANA, PMEL, TYR, TYRP1, DCT) removed.
+- colon_escape_genes.csv: colon epithelial differentiation markers (CDX2, KRT20,
+  MUC2, VIL1) and adaptive RTK/EGFR/EMT escape markers (EGFR, ERBB2, ERBB3,
+  TGFA, AREG, EREG, HBEGF, VIM, ZEB1, SNAI1, SNAI2), replacing the melanoma
+  differentiation panel.
+
+
+5. STRICT BOUNDARY ON CLINICAL DECISIONS
+- These outputs are research-only in-silico predictions and public cell-line
+  expression tables.
+- Cell-line transcriptomics cannot evaluate antibody regimens such as
+  encorafenib + cetuximab, drug pharmacokinetics, organ toxicity, tumor
+  microenvironment, or individual tumor genetics.
+- Do not use any score in this repository to rank, select, or substitute clinical
+  cancer treatments.

@@ -1,0 +1,4 @@
+name,smiles,concentration_uM
+S241656 (BDTX-4933),Cc1[nH]nc2nc(-c3ccc(NS(=O)(=O)c4cc(Cl)ccc4F)c(F)c3)nc(OC3CCN(C)CC3)c12,5.0
+ERAS-0015,CCn1c(-c2cc(N3CCN(C)CC3)cnc2[C@H](C)OC)c2c3cc(ccc31)-c1csc(n1)C[C@H](NC(=O)C1[C@@H](C)[C@H]1C)C(=O)N1N[C@H](C(=O)OCC(C)(C)C2)C2CC1C2,5.0
+ZEN-3694,CNc1nc2ncc(-c3c(C)noc3C)cc2n1Cc1ccccc1,5.0

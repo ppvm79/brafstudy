@@ -1,0 +1,189 @@
+Name-blind check, MEK analogs, and HDAC inhibitors on C32 cells (BRAF V600E)
+CellGemma run 2026-12-05T13:54:48
+Generated from the 720 scored rows in results.csv
+
+What was scored
+18 small molecules, each at 0.05, 0.5, and 5.0 uM, on 10 C32 cells.
+That is 30 tests per named drug. DMSO was included at the same three
+doses, so this launch has its own vehicle.
+
+Five drugs from the 2026-12-04 MAPK run were tested twice. Once the
+prompt used the real name. Once the prompt used the name Compound_X
+and the same SMILES. The five are cobimetinib, ASTX029, KIN-2787,
+binimetinib, and capivasertib. Compound_X is 150 rows, 30 for each
+structure. In results.csv those rows are all named Compound_X and are
+told apart by SMILES. The comment above each block in drugs.csv names
+the structure.
+
+The other 13 drugs were screened under their real names only. Five are
+MEK inhibitors in the cobimetinib chemotype that had not been screened
+here: GDC-0623, refametinib, RO4987655, TAK-733, and CI-1040. Eight
+are HDAC inhibitors: vorinostat, panobinostat, belinostat, entinostat,
+givinostat, quisinostat, mocetinostat, and abexinostat. Romidepsin was
+left out because it is a peptide.
+
+Every row has a MAPK score, an immune score, an arrest score, an
+apoptosis score, and a differentiation score. A higher score is the
+direction in the gene lists: MAPK growth genes down, the cell easier
+for T cells to see, arrest rather than division, a death program
+rather than survival, and a more differentiated melanoma cell. These
+are counts of genes the model predicted. They are not measurements of
+cell death or of tumor shrinkage, and they are not a treatment
+recommendation.
+
+How the top 3% was taken
+A drug is one real name, summarized by the mean of its 30 tests.
+Compound_X is the same five structures again, so those rows are not
+counted as extra drugs. They are compared with the named copies below.
+DMSO is the vehicle and is not ranked. That leaves 18 drugs. Three
+percent of 18 is 0.54, so the cutoff is the highest mean. A drug tied
+with that mean is kept. The rows are in nameblind_top3.csv. With 18
+drugs the cutoff is one name in most categories, so the text below
+also says where the rest of each group sits.
+
+This run's DMSO is the comparison that belongs to this launch. Means
+from earlier C32 runs are a scale only.
+
+  This run DMSO      MAPK 0.83, immune -0.53, arrest 0.07, apoptosis -0.23, differentiation -0.13
+  Earlier DMSO       MAPK 0.40
+  Earlier vemurafenib MAPK 1.55
+  Earlier trametinib MAPK 2.45
+  Dec 4 cobimetinib  MAPK 3.80, doses 1.40, 4.70, 5.30
+
+This run's DMSO MAPK mean is 0.83, above the earlier DMSO mean of
+0.40. EGR1 is down in 17/30 DMSO tests and PHLDA1 in 11/30. DUSP6 is
+not among the DMSO calls. Across the 18 named drugs the median drug
+mean was MAPK 0.88, immune -0.27, arrest 0.07, apoptosis -0.07, and
+differentiation 0.08. The typical drug in this list sits on this
+run's DMSO. The MEK hits below are the ones that clear it.
+
+==============================================================================
+Does the name carry the MAPK score?
+==============================================================================
+
+Hiding the name lowers cobimetinib and leaves the order of the five
+drugs the same. The named means and the Compound_X means are:
+
+  Cobimetinib    named 3.43    Compound_X 2.97    doses named 1.10, 5.10, 4.10
+                                                    blind 0.60, 4.50, 3.80
+  ASTX029        named 2.30    Compound_X 2.03    doses named 1.70, 1.30, 3.90
+                                                    blind 1.70, 1.80, 2.60
+  KIN-2787       named 1.60    Compound_X 1.53    doses named 1.10, 0.70, 3.00
+                                                    blind 0.90, 1.10, 2.60
+  Binimetinib    named 0.17    Compound_X 0.03    doses named -0.90, 0.50, 0.90
+                                                    blind -0.50, 0.10, 0.50
+  Capivasertib   named -0.57   Compound_X -0.67   doses named -0.70, -0.20, -0.80
+                                                    blind -1.10, -0.30, -0.60
+
+Cobimetinib is the largest name gap, 0.47. It stays positive in 28 of
+30 named tests and 26 of 30 blind tests, and both copies rise from
+0.05 uM into the range of the earlier trametinib mean. The Dec 4
+named mean was 3.80. This launch is 3.43 with the name and 2.97
+without it. Both are well above this run's DMSO at 0.83.
+
+The genes travel with the structure. For cobimetinib, DUSP6 is down
+in 17/30 named tests and 11/30 blind tests. SPRY4 is 13/30 and 12/30.
+EGR1 is 24/30 and 21/30. DMSO calls DUSP6 down in 0/30 and SPRY4 in
+5/30. ASTX029 calls DUSP6 down in 12/30 with the name and 12/30
+without it. KIN-2787 calls SPRY2 down in 16/30 named and 11/30 blind.
+Binimetinib stays near zero either way, and MAFF is predicted up
+(5/30 named, 4/30 blind). Capivasertib stays below zero either way,
+with KLF6 up in 12/30 named and 11/30 blind, and MAFF up in 6/30 and
+7/30.
+
+The name adds a fraction of a point on the drug that was already
+high. It does not create the cobimetinib result, and it does not
+rescue binimetinib or capivasertib.
+
+==============================================================================
+MAPK
+==============================================================================
+
+The highest named mean is cobimetinib at 3.43, so one drug is kept.
+RO4987655 at 3.40 and refametinib at 3.23 are the next two and are
+outside that cutoff by a small margin. Both are new to this project
+and both clear this run's DMSO.
+
+In this run the MAPK genes predicted down most often were EGR1
+(222/720), PHLDA1 (166/720), SPRY4 (121/720), and DUSP6 (106/720).
+EGR1 and PHLDA1 falling is common, including in DMSO. DUSP6 is the
+call that separates the MEK hits from the vehicle.
+
+  Cobimetinib   EGR1 down 24/30, DUSP6 17/30, SPRY4 13/30, PHLDA1 9/30
+  RO4987655     SPRY4 down 17/30, EGR1 14/30, DUSP6 11/30, PHLDA1 9/30
+  Refametinib   DUSP6 down 17/30, EGR1 14/30, SPRY4 13/30, PHLDA1 10/30
+  TAK-733       EGR1 down 18/30, DUSP6 14/30, SPRY4 12/30
+  ASTX029       PHLDA1 down 17/30, EGR1 14/30, DUSP6 12/30, SPRY4 10/30
+
+Refametinib rises with dose (1.20, 3.50, 5.00) and matches
+cobimetinib on DUSP6, 17/30. It also predicts MAFF up in 5/30.
+RO4987655 is 0.80, 2.30, and 7.10. The mean is the 5.0 uM dose. At
+0.05 uM it sits on this run's DMSO. SPRY4 is its strongest down call,
+and JUN is up in 5/30. TAK-733 is 2.50, with doses 0.30, 4.70, and
+2.50, so the middle dose carries it and 0.05 uM does not clear DMSO.
+DUSP6 is down in 14/30.
+
+GDC-0623 and CI-1040 are both 0.93, next to DMSO at 0.83. GDC-0623
+is -1.80 at 0.05 uM, and MAFF is up in 8/30. DUSP6 is down in only
+6/30. CI-1040 is flat (0.40, 1.60, 0.80). Its frequent down calls are
+EGR1 17/30 and PHLDA1 7/30, the DMSO pattern, and DUSP6 is not among
+them. MAFF is up in 5/30 and JUN in 4/30.
+
+The HDAC inhibitors as a group sit at or below the vehicle. The mean
+of their eight drug means is 0.46, against DMSO at 0.83. Abexinostat
+is the highest at 1.10, and that mean is the 0.5 uM dose (doses
+-0.30, 2.80, 0.80). MAP2K1 is predicted up in 8/30. Belinostat equals
+DMSO at 0.83. Vorinostat is 0.57, mocetinostat 0.53, entinostat 0.47,
+quisinostat 0.33, givinostat -0.03, and panobinostat -0.13. None of
+them calls DUSP6 the way cobimetinib does.
+
+==============================================================================
+Immune, arrest, apoptosis, differentiation
+==============================================================================
+
+These four scores stay inside one gene per test. This run's DMSO is
+immune -0.53, arrest 0.07, apoptosis -0.23, and differentiation -0.13.
+
+Immune. Refametinib is the top mean at 0.57, positive in 15 of 30
+tests. That count is B2M predicted up in 15/30. Cobimetinib is 0.30,
+from B2M in 7/30 and CALR in 5/30. The blind cobimetinib immune mean
+is 0.17. Entinostat is the bottom at -0.57.
+
+Arrest. Cobimetinib and RO4987655 tie at 0.23, so both are kept.
+Each is positive in 7 of 30 tests, and for cobimetinib the 0.23 is
+the 0.05 uM dose (0.70, 0.00, 0.00). The blind cobimetinib arrest
+mean is 0.07, the same as DMSO.
+
+Apoptosis. Mocetinostat is 0.30 and positive in 9 of 30. The call is
+BIRC2 down in 9/30. Cobimetinib is 0.10 named and 0.17 blind.
+Quisinostat is -0.27.
+
+Differentiation. Mocetinostat is 0.47 and positive in 14 of 30. The
+call is VIM down in 14/30, one gene. Binimetinib is 0.33 named and
+0.07 when the name is hidden. ASTX029 is -0.10.
+
+==============================================================================
+What is worth carrying forward
+==============================================================================
+
+Carry the structure, not the label. Cobimetinib without its name is
+still the high MAPK result in this run: mean 2.97, positive in 26 of
+30 tests, DUSP6 and SPRY4 down well above this run's DMSO. The real
+name adds about half a point and does not change the gene direction.
+
+Carry refametinib with it. The dose curve rises, and DUSP6 is down
+in 17/30, the same rate as named cobimetinib. RO4987655 reaches the
+same mean and the same genes, with the mean loaded on 5.0 uM.
+TAK-733 calls DUSP6 down in 14/30, and its 0.05 uM dose does not
+clear DMSO.
+
+GDC-0623 and CI-1040 do not join that pair. Both sit on this run's
+DMSO, and GDC-0623 at 0.05 uM predicts the growth direction.
+
+The HDAC inhibitors do not add a MAPK result past the vehicle.
+Abexinostat is the highest of them and predicts MAP2K1 up.
+
+Binimetinib and capivasertib stay where they were with the name
+removed. Binimetinib is about zero. Capivasertib predicts KLF6 and
+MAFF up. Immune, arrest, apoptosis, and differentiation in this run
+are single-gene counts, and the blank-name copies do not enlarge them.

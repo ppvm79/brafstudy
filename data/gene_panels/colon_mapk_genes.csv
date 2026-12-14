@@ -1,0 +1,17 @@
+# Specific ERK transcriptional output and feedback genes for BRAF V600E colon cells.
+# Separates specific MAPK/ERK feedback markers from generic immediate-early stress
+# genes (EGR1, FOS, JUN, IER3) and structural pathway kinases (BRAF, MAP2K1/2, MAPK1/3).
+# Downregulation of these genes indicates ERK pathway shutdown.
+gene,group
+DUSP6,MAPK_CORE
+DUSP4,MAPK_CORE
+DUSP5,MAPK_CORE
+SPRY2,MAPK_CORE
+SPRY4,MAPK_CORE
+SPRED1,MAPK_CORE
+SPRED2,MAPK_CORE
+ETV4,MAPK_CORE
+ETV5,MAPK_CORE
+FOSL1,MAPK_CORE
+PHLDA1,MAPK_CORE
+CCND1,MAPK_CORE
